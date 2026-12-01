@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel Bot WhatsApp — Naruto</title>
+<style>
+:root{
+  --orange:#ff6b1a; --orange2:#ff8c00; --orange-soft:#ff9a3d;
+  --green:#25D366; --red:#e05252; --amber:#f0a020;
+  --radius:14px; --shadow:0 8px 24px rgba(0,0,0,.18);
+  --bg-overlay-dark:rgba(10,8,6,.72);
+}
+*{box-sizing:border-box}
+img,video{max-width:100%;height:auto}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;color:#f5f0ea;background:#14100d;overflow:hidden}
+/* ===== Naruto background layer (file: /naruto-bg.jpg) ===== */
+#bgLayer{position:fixed;inset:0;z-index:-2;background:url(/naruto-bg.jpg) center/cover no-repeat fixed;background-color:#14100d;opacity:1;filter:blur(0px);transition:opacity .3s ease,filter .3s ease}
+#bgOverlay{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(20,10,2,.78) 55%,rgba(0,0,0,.88) 100%);opacity:.72;transition:opacity .3s ease}
+body.bg-off #bgLayer,body.bg-off #bgOverlay{display:none}
+body[data-theme="light"]{color:#241a12;background:#f4ede4}
+body[data-theme="light"] #bgOverlay{background:linear-gradient(180deg,rgba(255,244,230,.55) 0%,rgba(255,244,230,.78) 55%,rgba(255,244,230,.88) 100%)}
+body[data-theme="light"] .card,body[data-theme="light"] .sidebar,body[data-theme="light"] .topbar{background:rgba(255,255,255,.88);color:#241a12;border-color:rgba(0,0,0,.08)}
+body[data-theme="light"] input,body[data-theme="light"] textarea,body[data-theme="light"] select{background:#fff;color:#241a12;border-color:#d8cbb8}
+body[data-theme="light"] .muted{color:#6b5d4f}
+body[data-theme="light"] .stat-card{background:rgba(255,255,255,.9);color:#241a12}
+body[data-theme="light"] pre{background:#241a12;color:#ffe9c9}
+/* ===== Layout ===== */
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:248px;max-width:85vw;z-index:20;background:rgba(16,11,8,.92);border-right:2px solid var(--orange);padding:18px 12px;display:flex;flex-direction:column;gap:4px;backdrop-filter:blur(8px);transition:transform .3s ease}
+.brand{font-size:22px;font-weight:900;letter-spacing:.5px;color:#fff;padding:6px 10px 2px}
+.brand span{color:var(--orange2)}
+.brand small{display:block;font-size:12px;font-weight:600;color:#ffb37a;letter-spacing:1px}
+.nav-label{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#9c8a7a;margin:14px 10px 6px}
+.nav-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:1px solid transparent;color:#f5f0ea;padding:11px 12px;border-radius:10px;font-size:14.5px;font-weight:600;cursor:pointer;transition:all .25s ease;position:relative;overflow:hidden}
+.nav-item:hover{background:rgba(255,107,26,.16);transform:translateY(-2px);border-color:rgba(255,140,0,.4)}
+.nav-item.active{background:linear-gradient(90deg,var(--orange),var(--orange2));color:#fff;box-shadow:0 6px 18px rgba(255,107,26,.45)}
+.nav-item .ico{font-size:17px;width:22px;text-align:center}
+.main{margin-left:248px;min-height:100vh;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.topbar{position:static;flex:0 0 auto;z-index:15;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px;background:rgba(16,11,8,.88);border-bottom:1px solid rgba(255,140,0,.35);backdrop-filter:blur(8px)}
+.topbar h1{font-size:19px;margin:0;color:#fff}
+body[data-theme="light"] .topbar h1{color:#241a12}
+.topbar .spacer{flex:1}
+.status-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;color:#fff}
+body[data-theme="light"] .status-pill{color:#241a12;background:rgba(0,0,0,.06)}
+.dot{width:10px;height:10px;border-radius:50%;background:#999;flex:none;animation:pulseDot 1.4s ease-in-out infinite}
+.dot.connected{background:#25D366;box-shadow:0 0 0 0 rgba(37,211,102,.6)}
+.dot.waiting-qr,.dot.pairing{background:#ffb020}
+.dot.error{background:#ff5252}
+.dot.connecting,.dot.reconnecting{background:#3b82f6}
+.dot.stopped,.dot.unknown{background:#999;animation:none}
+@keyframes pulseDot{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,140,0,.55)}50%{transform:scale(1.25);box-shadow:0 0 0 7px rgba(255,140,0,0)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,140,0,0)}}
+.wrap{max-width:1020px;width:100%;margin:0 auto;padding:20px;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden}
+.page{display:none}
+.page.active{display:block;animation:pageIn .35s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+.card{background:rgba(22,16,12,.9);border:1px solid rgba(255,140,0,.28);border-radius:var(--radius);padding:18px;margin-bottom:18px;box-shadow:var(--shadow);backdrop-filter:blur(6px);animation:cardIn .45s ease both;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.28);border-color:rgba(255,140,0,.6)}
+.card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}.card:nth-child(4){animation-delay:.18s}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.card h2{margin:0 0 6px;font-size:18px;font-weight:800;color:#fff}
+.card h2::before{content:"";display:inline-block;width:8px;height:18px;background:linear-gradient(180deg,var(--orange),var(--orange2));border-radius:3px;margin-right:9px;vertical-align:-3px}
+body[data-theme="light"] .card h2{color:#241a12}
+.card h3{margin:14px 0 8px;font-size:15px;color:#ffb37a}
+.muted{color:#b8a99a;font-size:13px;line-height:1.5}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.stat-card{background:rgba(22,16,12,.9);border:1px solid rgba(255,140,0,.28);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);animation:cardIn .45s ease both;transition:transform .25s ease,box-shadow .25s ease;cursor:default;position:relative;overflow:hidden}
+.stat-card:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.stat-card .lbl{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#b8a99a;font-weight:700}
+.stat-card .val{font-size:21px;font-weight:900;color:#fff;margin-top:6px;word-break:break-word}
+.stat-card .sub{font-size:12.5px;color:#ffb37a;margin-top:4px}
+body[data-theme="light"] .stat-card .val{color:#241a12}
+.badge{display:inline-block;padding:4px 11px;border-radius:999px;font-size:13px;font-weight:700;background:#555;color:#fff}
+.badge.connected{background:#d9f7e8;color:#0a7d4d}
+.badge.waiting-qr,.badge.pairing{background:#fff4d6;color:#8a6100}
+.badge.connecting,.badge.reconnecting{background:#e3efff;color:#0b5ed7}
+.badge.error{background:#fde8e8;color:#b3261e}
+.badge.stopped{background:#eee;color:#555}
+/* ===== Buttons: press animations ===== */
+button{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;border:0;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer;transition:transform .2s ease,box-shadow .25s ease,filter .2s ease,opacity .2s ease}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(255,107,26,.45);filter:brightness(1.05)}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+button.secondary{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
+body[data-theme="light"] button.secondary{background:#eee;color:#241a12;border-color:#ccc}
+button.danger{background:linear-gradient(135deg,#d32f2f,#e05252)}
+button.green{background:linear-gradient(135deg,#128C7E,#25D366)}
+button.small{padding:7px 11px;font-size:13px}
+button .spinner{display:none;width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px;margin-right:6px}
+button.loading .spinner{display:inline-block}
+button.loading{pointer-events:none;opacity:.75}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rippleAnim .6s ease-out forwards;pointer-events:none}
+@keyframes rippleAnim{to{transform:scale(4);opacity:0}}
+input,textarea,select{width:100%;padding:10px 11px;border:1px solid rgba(255,255,255,.22);border-radius:10px;font-size:14px;font-family:inherit;margin:4px 0 10px;background:rgba(0,0,0,.35);color:#fff;transition:border-color .2s ease,box-shadow .2s ease}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--orange2);box-shadow:0 0 0 3px rgba(255,140,0,.3)}
+label{font-size:13px;color:#ffb37a;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:9px 6px;border-bottom:1px solid rgba(255,255,255,.12);text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word}
+body[data-theme="light"] td,body[data-theme="light"] th{border-color:rgba(0,0,0,.1)}
+pre{background:#0f0b09;color:#ffd9a8;padding:13px;border-radius:10px;overflow:auto;max-height:340px;font-size:12.5px;white-space:pre-wrap;word-break:break-word;border:1px solid rgba(255,140,0,.25)}
+.err{color:#ff8a80;font-size:13px}.okmsg{color:#7be495;font-size:13px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.qr-box{text-align:center;padding:12px}
+.qr-wrap{position:relative;display:inline-block;max-width:280px;width:100%}
+.qr-wrap img{max-width:280px;width:100%;border:3px solid var(--orange2);border-radius:12px;display:block;transition:filter .3s ease,opacity .3s ease}
+.qr-card{border:2px solid var(--orange2);animation:qrPulse 2s ease-in-out infinite}
+@keyframes qrPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,140,0,.55)}50%{box-shadow:0 0 0 12px rgba(255,140,0,0)}}
+.qr-wrap.expired img{filter:grayscale(1) blur(3px);opacity:.35}
+.qr-expired-overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:rgba(0,0,0,.55);border-radius:12px;color:#fff;font-weight:800;padding:12px;text-align:center}
+.qr-wrap.expired .qr-expired-overlay{display:flex}
+.qr-countdown{font-size:15px;font-weight:800;color:var(--orange2);margin:8px 0 2px}
+.qr-countdown.low{color:#ff5252;animation:pulseDot 1s infinite}
+.pairing-code{font-size:32px;letter-spacing:6px;font-weight:800;text-align:center;padding:12px;background:rgba(0,0,0,.4);border:1px dashed var(--orange2);border-radius:10px;margin:10px 0;color:#fff}
+body[data-theme="light"] .pairing-code{background:#fff3e0;color:#241a12}
+.live-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;color:#7be495;border:1px solid #25D366;border-radius:999px;padding:3px 9px;margin-left:8px;vertical-align:middle}
+.live-tag::before{content:"● ";animation:pulseDot 1.4s infinite}
+.unavailable{background:rgba(255,176,32,.12);border:1px dashed var(--amber);border-radius:10px;padding:12px;color:#ffcf7a;font-size:13.5px;margin:8px 0}
+body[data-theme="light"] .unavailable{color:#8a6100}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}
+input[type="checkbox"]{width:auto;accent-color:var(--orange);transform:scale(1.3)}
+input[type="range"]{padding:0}
+.chakra{height:6px;border-radius:99px;background:linear-gradient(90deg,#ff6b1a,#ffb020,#25D366,#128C7E,#ff6b1a);background-size:200% 100%;animation:chakraFlow 4s linear infinite;margin:0 0 16px}
+@keyframes chakraFlow{to{background-position:200% 0}}
+/* Toasts */
+#toastWrap{position:fixed;right:16px;bottom:16px;z-index:99;display:flex;flex-direction:column;gap:10px;max-width:min(360px,calc(100vw - 32px))}
+.toast{background:#1d150f;color:#fff;border-left:4px solid var(--orange2);border-radius:10px;padding:12px 14px;box-shadow:0 10px 26px rgba(0,0,0,.4);font-size:14px;animation:toastIn .3s ease both}
+.toast.ok{border-left-color:#25D366}.toast.err{border-left-color:#ff5252}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.toast.out{animation:toastOut .3s ease both}
+@keyframes toastOut{to{opacity:0;transform:translateY(8px)}}
+#sidebarBackdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:19;display:none}
+#sidebarBackdrop.show{display:block}
+.sidebar-close{display:none;position:absolute;top:10px;right:10px;width:34px;height:34px;padding:0;border-radius:50%;font-size:16px;line-height:1}
+.sidebar-footer{margin-top:auto;padding:10px;font-size:12px;color:#9c8a7a;display:flex;flex-direction:column;gap:8px}
+.dev-credit{font-size:12.5px;color:#ffb37a;letter-spacing:.5px}
+.dev-credit b{color:var(--orange2);letter-spacing:1px}
+.panel-logout{width:100%}
+.confirm-modal{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
+.confirm-box{background:rgba(16,11,8,.97);border:1px solid rgba(255,140,0,.5);border-radius:12px;padding:18px;max-width:420px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+.confirm-box p{color:#fff;font-size:15px}
+body[data-theme="light"] .confirm-box{background:rgba(255,255,255,.97);color:#241a12}
+body[data-theme="light"] .confirm-box p{color:#241a12}
+@media (max-width:900px){.sidebar-close{display:block}}
+.menu-btn{display:none}
+/* Header TIDAK sticky lagi: .topbar statis di atas .main, dan .wrap
+   adalah wadah scroll sendiri di bawah header — konten tidak pernah
+   bisa bergeser ke bawah header. Aturan scroll-padding/scroll-margin
+   di bawah ini peninggalan layout lama dan tidak lagi berpengaruh. */
+html{scroll-padding-top:120px}
+.card,.stat-card{scroll-margin-top:120px}
+.page{scroll-margin-top:120px}
+#aiChatDetail{scroll-margin-top:120px}
+@media (max-width:900px){
+  .grid4{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}
+  .sidebar{transform:translateX(-105%)}
+  .sidebar.open{transform:translateX(0);box-shadow:0 0 40px rgba(0,0,0,.6)}
+  .main{margin-left:0}.menu-btn{display:inline-block}
+}
+@media (max-width:560px){
+  .grid3,.grid4{grid-template-columns:1fr}
+  .wrap{padding:14px 12px}
+  .pairing-code{font-size:24px;letter-spacing:4px}
+  .topbar{padding:10px 12px;gap:8px}
+  .topbar h1{font-size:17px}
+  .status-pill{font-size:12px;padding:6px 9px}
+  .uptime-pill{display:none}
+  .card{padding:14px}
+  .card h2{font-size:16px}
+  .row>button{flex:1 1 100%}
+  .row>input,.row>select,.row>textarea{flex:1 1 100%;min-width:0}
+  .lead-status-sel{flex:1 1 100%}
+  html{scroll-padding-top:180px}
+  .card,.stat-card,.page,#aiChatDetail{scroll-margin-top:180px}
+}
+@media (max-width:400px){.field-grid{grid-template-columns:1fr}.brand{font-size:19px}}
+input,textarea,select{text-overflow:ellipsis}
+input::placeholder,textarea::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#toastWrap{left:50%;right:auto;transform:translateX(-50%);align-items:center}
+.toast{position:relative;padding-right:36px;max-width:min(420px,calc(100vw - 32px))}
+.toast-close{position:absolute;top:4px;right:6px;width:26px;height:26px;padding:0;border-radius:50%;background:transparent;border:0;color:#fff;font-size:14px;line-height:1;box-shadow:none}
+.toast-close:hover{transform:none;box-shadow:none;background:rgba(255,255,255,.15)}
+.warn-red{background:rgba(255,82,82,.12);border:1px solid #ff5252;color:#ff9a9a;border-radius:10px;padding:12px;font-size:13.5px;margin:8px 0}
+.ai-health-ok{color:#7be495;font-weight:800}
+.ai-health-bad{color:#ff8a80;font-weight:800}
+.lead-badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;margin-left:6px;vertical-align:middle}
+.lead-badge.st-baru{background:#fff4d6;color:#8a6100}
+.lead-badge.st-dihubungi{background:#e3efff;color:#0b5ed7}
+.lead-badge.st-selesai{background:#d9f7e8;color:#0a7d4d}
+.lead-status-sel{width:auto;flex:0 0 130px;margin:0}
+.admin-ok{background:rgba(37,211,102,.12);border:1px solid #25D366;color:#7be495;border-radius:10px;padding:12px;font-size:13.5px;margin:8px 0}
+body[data-theme="light"] .admin-ok{color:#0a7d4d}
+.send-badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;vertical-align:middle}
+.send-badge.ok{background:#d9f7e8;color:#0a7d4d}
+.send-badge.err{background:#ffe1e1;color:#b71c1c}
+.send-badge.wait{background:#fff4d6;color:#8a6100}
+.admin-log-row{padding:10px 2px;border-bottom:1px solid rgba(255,255,255,.12)}
+body[data-theme="light"] .admin-log-row{border-color:rgba(0,0,0,.1)}
+.admin-delivery{font-size:13px;margin-top:6px}
+/* URL/teks panjang tanpa spasi di daftar chat & riwayat admin: pecah kata
+   supaya tidak meluber keluar kartu (kartu memakai overflow:hidden). */
+#chatList .card,.admin-log-row{overflow-wrap:anywhere;word-break:break-word}
+
+/* ===== Presisi formulir AI (grid per-field, serlok, keluhan, penolakan) ===== */
+.precision-line{font-size:13px;margin-top:8px;line-height:1.5}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+@media (min-width:560px){.field-grid{grid-template-columns:repeat(3,1fr)}}
+.fg-cell{border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:7px 9px;min-width:0;background:rgba(0,0,0,.25)}
+body[data-theme="light"] .fg-cell{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.12)}
+.fg-cell .fg-label{font-size:11.5px;font-weight:800;color:#b8a99a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body[data-theme="light"] .fg-cell .fg-label{color:#6b5d4f}
+.fg-cell .fg-val{font-size:13px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fg-cell.filled{border-color:rgba(37,211,102,.55)}
+.fg-cell.filled .fg-label{color:#7be495}
+body[data-theme="light"] .fg-cell.filled .fg-label{color:#0a7d4d}
+.fg-cell.current{border-color:#ffb020;background:rgba(255,176,32,.14);box-shadow:0 0 0 1px #ffb020 inset}
+.fg-cell.current .fg-label{color:#ffcf7a}
+.fg-cell.invalid{border-color:#ff5252}
+.fg-cell.invalid .fg-label{color:#ff8a80}
+.fg-cell.empty .fg-val{color:#b8a99a;font-weight:600}
+.serlok-pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;vertical-align:middle}
+.serlok-pill.live{background:#d9f7e8;color:#0a7d4d}
+.serlok-pill.link{background:#fff4d6;color:#8a6100}
+.serlok-pill.none{background:rgba(255,255,255,.12);color:#b8a99a}
+body[data-theme="light"] .serlok-pill.none{background:rgba(0,0,0,.08);color:#6b5d4f}
+.complaint-badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;background:#ffe1e1;color:#b71c1c;vertical-align:middle}
+.complaint-note{font-size:13px;margin-top:6px;line-height:1.5}
+.rej-list{margin:8px 0 0;padding:0;list-style:none}
+.rej-list li{font-size:13px;color:#ff9a9a;background:rgba(255,82,82,.08);border:1px solid rgba(255,82,82,.35);border-radius:8px;padding:7px 9px;margin-top:6px;line-height:1.45;word-break:break-word}
+body[data-theme="light"] .rej-list li{color:#b71c1c}
+.admin-log-row.complaint{border-left:4px solid #ff5252;background:rgba(255,82,82,.07);border-radius:8px;padding-left:10px}
+.detail-table td:first-child{width:38%;font-weight:700;color:#ffb37a}
+.msg-history{margin-top:8px}
+.msg-bubble{border-radius:10px;padding:9px 11px;margin-top:8px;font-size:13.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.msg-bubble.user{background:rgba(255,140,0,.16);border:1px solid rgba(255,140,0,.4)}
+.msg-bubble.assistant{background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.35)}
+.msg-bubble .msg-meta{font-size:11.5px;color:#b8a99a;margin-bottom:4px}
+</style>
+</head>
+<body data-theme="dark">
+<div id="bgLayer" aria-hidden="true"></div>
+<div id="bgOverlay" aria-hidden="true"></div>
+
+<aside class="sidebar" id="sidebar">
+  <button class="sidebar-close secondary" id="sidebarClose" type="button" aria-label="Tutup menu">✕</button>
+  <div class="brand">NARUTO<span> PANEL</span><small>PANEL BOT WHATSAPP</small></div>
+  <div class="chakra"></div>
+  <div class="nav-label">Menu Utama</div>
+  <button class="nav-item active" data-page="dashboard"><span class="ico">🏠</span> Dashboard</button>
+  <button class="nav-item" data-page="whatsapp"><span class="ico">💬</span> WhatsApp</button>
+  <button class="nav-item" data-page="ai"><span class="ico">🤖</span> AI Customer Service</button>
+  <button class="nav-item" data-page="broadcast"><span class="ico">📣</span> Broadcast &amp; Jadwal</button>
+  <button class="nav-item" data-page="chat"><span class="ico">🗨️</span> Chat</button>
+  <button class="nav-item" data-page="log"><span class="ico">📋</span> Log</button>
+  <button class="nav-item" data-page="settings"><span class="ico">⚙️</span> Pengaturan</button>
+  <div class="sidebar-footer">
+    <div>Tema Naruto • Oranye &amp; Hitam<br>Semua data live — tanpa refresh manual.</div>
+    <div class="dev-credit">Developer: <b>HAKKIMODZ</b></div>
+    <button class="secondary panel-logout" id="btnPanelLogout" type="button">Keluar Panel</button>
+  </div>
+</aside>
+<div id="sidebarBackdrop"></div>
+<div id="confirmModal" class="confirm-modal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="confirmMsg">
+  <div class="confirm-box">
+    <p id="confirmMsg" style="margin:0 0 16px"></p>
+    <div class="row" style="justify-content:flex-end">
+      <button class="secondary" id="confirmCancel" type="button">Batal</button>
+      <button class="danger" id="confirmOk" type="button">Ya, lanjutkan</button>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <header class="topbar">
+    <button class="menu-btn secondary" id="menuBtn" type="button">☰ Menu</button>
+    <h1 id="topTitle">Dashboard</h1>
+    <span class="status-pill"><span class="dot" id="topDot"></span><span id="topStatus">memuat…</span></span>
+    <span class="status-pill uptime-pill">⏱ Uptime: <b id="uptimeTop">–</b></span>
+    <span class="spacer"></span>
+    <button class="secondary small" id="themeBtn" type="button">🌙 Gelap / Terang</button>
+  </header>
+
+  <div class="wrap">
+
+    <!-- ============ DASHBOARD ============ -->
+    <section class="page active" id="page-dashboard">
+      <div class="grid4">
+        <div class="stat-card"><div class="lbl">Status WhatsApp</div><div class="val" id="statWa">–</div><div class="sub" id="statWaSub">memuat…</div></div>
+        <div class="stat-card"><div class="lbl">Uptime</div><div class="val" id="statUptime">–</div><div class="sub">Server &amp; bot (live)</div></div>
+        <div class="stat-card"><div class="lbl">RAM Terpakai</div><div class="val" id="statRam">–</div><div class="sub" id="statRamSub">memuat…</div></div>
+        <div class="stat-card"><div class="lbl">Terhubung Sebagai</div><div class="val" id="statAs" style="font-size:16px">–</div><div class="sub" id="statAsSub">WhatsApp</div></div>
+      </div>
+      <div class="card">
+        <h2>Dashboard <span class="live-tag">LIVE</span></h2>
+        <h3 id="siteHeading" style="margin:0 0 6px;font-size:17px;color:#fff"></h3>
+        <p class="muted" id="siteTextDash">Panel Bot WhatsApp berjalan di VPS. Semua status di halaman ini diperbarui otomatis tanpa refresh manual.</p>
+        <div class="row">
+          <button id="btnGoWa" type="button">Buka Login WhatsApp</button>
+          <button class="secondary" id="btnGoBc" type="button">Kirim Broadcast</button>
+          <button class="secondary" id="btnRefreshNow" type="button">Refresh Sekarang</button>
+        </div>
+        <p class="muted" id="liveNote">Polling live aktif: status &amp; QR tiap 3 detik, log tiap 5 detik, daftar tiap 15 detik — satu timer utama.</p>
+      </div>
+      <div class="card">
+        <h2>Status Server</h2>
+        <div id="serverStatus" class="muted">Memuat…</div>
+      </div>
+    </section>
+
+    <!-- ============ WHATSAPP ============ -->
+    <section class="page" id="page-whatsapp">
+      <div class="card qr-card" id="qrCard">
+        <h2>Login WhatsApp <span class="live-tag">LIVE</span></h2>
+        <div class="qr-box" id="qrBox"><p class="muted">Memuat status login…</p></div>
+        <div class="qr-countdown" id="qrCountdown" style="text-align:center"></div>
+        <p class="muted" style="text-align:center" id="qrHint"></p>
+        <div id="pairingBox" style="display:none">
+          <div class="pairing-code" id="pairingCode">–</div>
+          <p class="muted" style="text-align:center">Masukkan kode ini di WhatsApp HP: <b>Pengaturan → Perangkat Tertaut → Tautkan dengan nomor telepon</b>. <span id="pairingExp"></span></p>
+        </div>
+        <div class="row">
+          <input id="phoneInput" type="tel" placeholder="6281234567890" title="Nomor HP, contoh 6281234567890" style="flex:1;min-width:220px;margin:0">
+          <button id="pairingBtn" type="button"><span class="spinner"></span>Minta Kode Pairing</button>
+        </div>
+        <p class="muted">Atau scan QR di atas dengan WhatsApp di HP (<b>Perangkat Tertaut → Tautkan Perangkat</b>). QR kedaluwarsa otomatis diganti QR baru tanpa refresh halaman.</p>
+        <p id="loginMsg" class="muted"></p>
+      </div>
+
+      <div class="card">
+        <h2>Kontrol Bot</h2>
+        <div class="row">
+          <button id="btnStart" class="green" type="button"><span class="spinner"></span>Start</button>
+          <button id="btnStop" class="secondary" type="button"><span class="spinner"></span>Stop</button>
+          <button id="btnRestart" type="button"><span class="spinner"></span>Restart Bot</button>
+          <button id="btnLogout" class="danger" type="button"><span class="spinner"></span>Logout WhatsApp</button>
+          <button id="btnSysRestart" class="danger" type="button"><span class="spinner"></span>Restart Server</button>
+        </div>
+        <p id="ctrlMsg" class="muted"></p>
+      </div>
+
+      <div class="card">
+        <h2>Kirim Tes</h2>
+        <label>Nomor tujuan (format internasional, contoh 6281234567890)</label>
+        <input id="testTo" type="tel" placeholder="6281234567890" title="Nomor tujuan, format internasional 62…">
+        <label>Pesan</label>
+        <textarea id="testMsg" rows="3" placeholder="Pesan tes untuk dikirim" title="Halo, ini pesan tes dari panel."></textarea>
+        <button id="btnSendTest" type="button"><span class="spinner"></span>Kirim Pesan Tes</button>
+        <span id="testMsgOut" class="muted"></span>
+      </div>
+    </section>
+
+    <!-- ============ AI CUSTOMER SERVICE ============ -->
+    <section class="page" id="page-ai">
+      <div class="card" id="adminWaCard">
+        <h2>📲 Nomor Admin Penerima Pesanan</h2>
+        <p class="muted">Kalau data calon pelanggan sudah lengkap 14/14 dan dikonfirmasi, ringkasan pesanannya otomatis dikirim ke semua nomor admin di bawah ini lewat WhatsApp. Admin 2 opsional — bila kosong, hanya Admin 1 yang menerima.</p>
+        <div id="adminWaWarnBox" class="warn-red" style="display:none">⚠ Belum ada nomor admin — pesanan lengkap tidak akan terkirim ke mana-mana. <button id="btnFocusAdminWa" class="secondary small" type="button">Isi Nomor Admin</button></div>
+        <div id="adminWaOkLine" class="admin-ok" style="display:none"></div>
+        <label for="adminWaInput">Admin 1 — Nomor WhatsApp admin</label>
+        <input id="adminWaInput" type="tel" placeholder="memuat…" title="Nomor WA Admin 1, format 62… (10-15 digit, diawali 62). Nomor 08… otomatis diubah ke 62…" maxlength="20" inputmode="tel" autocomplete="off" disabled>
+        <label for="adminWa2Input">Admin 2 — Nomor WhatsApp admin (opsional, boleh kosong)</label>
+        <input id="adminWa2Input" type="tel" placeholder="6281234567890 (opsional)" title="Nomor WA Admin 2, format 62… (10-15 digit, diawali 62). Kosong = hanya Admin 1 yang menerima pesanan. Nomor 08… otomatis diubah ke 62…" maxlength="20" inputmode="tel" autocomplete="off" disabled>
+        <div class="row">
+          <button id="btnSaveAdminWa" type="button"><span class="spinner"></span>💾 Simpan Nomor Admin</button>
+          <button id="btnTestAdminWa" class="secondary" type="button" disabled><span class="spinner"></span>📤 Tes Kirim ke Admin</button>
+        </div>
+        <span id="adminWaMsg" class="muted"></span>
+        <p class="muted" id="adminWaHint" style="margin-top:6px">Memuat pengaturan admin…</p>
+      </div>
+      <div class="card" id="adminLogCard">
+        <h2>Riwayat Pengiriman ke Admin <span class="live-tag">LIVE</span></h2>
+        <div id="adminLogList"><p class="muted">Memuat…</p></div>
+      </div>
+      <div class="card">
+        <h2>AI Customer Service <span class="live-tag">LIVE</span></h2>
+        <p class="muted">Semua pesan pelanggan WhatsApp dijawab AI "Jasa Sumur Bor". AI tidak pernah menyebut harga — harga hanya setelah survei, via admin. <span id="aiConfiguredTag"></span></p>
+        <div id="aiHealthLine" class="muted">AI: memeriksa…</div>
+        <div id="aiHealthWarn" class="warn-red" style="display:none"></div>
+        <div class="row" style="margin-top:6px"><button id="btnAiHealthCheck" class="secondary small" type="button"><span class="spinner"></span>Cek Sekarang</button></div>
+        <div class="switch-row"><label for="aiEnabled">AI aktif membalas pelanggan</label><input id="aiEnabled" type="checkbox"></div>
+        <label>Nama AI</label><input id="aiNameInput" type="text" placeholder="memuat…" title="Nama AI, contoh: Jasa Sumur Bor" maxlength="60">
+        <label>Gaya bicara (tone)</label><input id="aiToneInput" type="text" placeholder="memuat…" title="Ramah, santai, dan sopan seperti CS manusia" maxlength="200">
+        <label>Gaya sapaan</label><textarea id="aiGreetingInput" rows="2" maxlength="500" placeholder="memuat…" title="Sapa dengan hangat, tanyakan nama asli pelanggan bila belum tahu"></textarea>
+        <label>Nomor WA admin</label>
+        <div id="aiAdminWaReadOnly" class="muted" style="padding:8px 10px;border:1px solid #ddd;border-radius:8px">Memuat…</div>
+        <div id="aiAdminWaWarn" class="warn-red" style="display:none">⚠️ Nomor WA admin belum diisi — AI tidak bisa mengarahkan pelanggan ke admin.</div>
+        <label>Temperatur AI (0.1–1.5, makin tinggi makin bervariasi)</label><input id="aiTempInput" type="number" min="0.1" max="1.5" step="0.1" placeholder="memuat…" title="Temperatur AI 0.1–1.5">
+        <label>System prompt (instruksi utama AI — bisa diedit)</label><textarea id="aiPromptInput" rows="10" maxlength="8000" placeholder="memuat…" title="Instruksi utama AI — bisa diedit"></textarea>
+        <button id="btnSaveAi" type="button"><span class="spinner"></span>Simpan Pengaturan AI</button>
+        <span id="aiMsg" class="muted"></span>
+      </div>
+      <div class="card">
+        <h2>Uji AI <span class="live-tag">TES</span></h2>
+        <p class="muted">Uji balasan AI dari sini tanpa login WhatsApp. Percakapan tes memakai memori terpisah — tidak mencampuri memori pelanggan asli.</p>
+        <label>Nama (untuk tes)</label><input id="aiTestName" type="text" placeholder="Nama pelanggan" title="Nama pelanggan, contoh: Budi">
+        <label>Pesan</label><textarea id="aiTestMsg" rows="3" placeholder="Pesan pelanggan untuk AI" title="Tulis pesan pelanggan, contoh: berapa harga sumur bor per meter?"></textarea>
+        <div class="row">
+          <button id="btnAiTest" type="button"><span class="spinner"></span>Kirim ke AI</button>
+          <button id="btnAiTestReset" class="secondary" type="button">Reset Percakapan Tes</button>
+        </div>
+        <div id="aiTestOut" style="margin-top:10px"></div>
+      </div>
+      <div class="card">
+        <h2>Chat Pelanggan (Memori AI)</h2>
+        <p class="muted">Pelanggan yang pernah chat dengan AI, beserta progres pengumpulan data formulir.</p>
+        <div class="row" style="margin-bottom:10px">
+          <input id="aiChatSearch" type="text" placeholder="Cari nama / nomor / alamat…" title="Cari nama, nomor, atau alamat pelanggan (dusun, desa, kecamatan, kota, kebutuhan)" style="flex:1;min-width:140px;margin:0">
+          <select id="aiChatStatusFilter" style="flex:0 0 140px;margin:0"><option value="all">Semua status</option><option value="baru">Baru</option><option value="dihubungi">Dihubungi</option><option value="selesai">Selesai</option></select>
+          <button class="secondary small" id="btnExportLeads" type="button">Export CSV</button>
+          <button class="secondary small" id="btnRefreshAiChats" type="button"><span class="spinner"></span>Muat Ulang</button>
+        </div>
+        <div id="aiChatDetail" style="display:none"></div>
+        <div id="aiChatList"><p class="muted">Memuat…</p></div>
+      </div>
+    </section>
+
+    <!-- ============ BROADCAST & JADWAL ============ -->
+    <section class="page" id="page-broadcast">
+      <div class="card">
+        <h2>Broadcast WhatsApp</h2>
+        <label>Nomor tujuan — satu nomor per baris, atau pisahkan dengan koma</label>
+        <textarea id="bcNumbers" rows="4" placeholder="6281234567890&#10;6289876543210"></textarea>
+        <label>Pesan broadcast</label>
+        <textarea id="bcMessage" rows="4" placeholder="Pesan broadcast" title="Halo! Ini pesan broadcast dari bot WhatsApp."></textarea>
+        <button id="btnBroadcast" type="button"><span class="spinner"></span>Kirim Broadcast</button>
+        <span id="bcMsg" class="muted"></span>
+        <div id="bcResult"></div>
+      </div>
+      <div class="card">
+        <h2>Jadwal Pesan <span class="live-tag">LIVE</span></h2>
+        <p class="muted">Pesan terjadwal dikirim otomatis oleh bot pada waktu yang ditentukan.</p>
+        <label for="schTime">Waktu (WIB)</label>
+        <div class="row">
+          <input id="schNumber" type="tel" placeholder="6281234567890" title="Nomor tujuan, contoh 6281234567890" style="flex:1;min-width:160px;margin:0">
+          <input id="schTime" type="datetime-local" style="flex:1;min-width:180px;margin:0">
+          <select id="schRepeat" style="flex:0 0 130px;margin:0"><option value="once">Sekali</option><option value="daily">Harian</option></select>
+        </div>
+        <input id="schMessage" type="text" placeholder="Pesan terjadwal…">
+        <button id="btnAddSch" type="button"><span class="spinner"></span>Tambah Jadwal</button> <button id="btnCancelSchEdit" type="button" class="secondary" style="display:none">Batal Edit</button>
+        <div style="overflow-x:auto"><table><thead><tr><th>Nomor</th><th>Waktu</th><th>Ulang</th><th>Pesan</th><th></th></tr></thead>
+        <tbody id="schTable"><tr><td colspan="5" class="muted">Memuat…</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ============ CHAT ============ -->
+    <section class="page" id="page-chat">
+      <div class="card">
+        <h2>Chat Terakhir <span class="live-tag">LIVE</span></h2>
+        <p class="muted">Daftar chat WhatsApp terbaru yang diterima bot.</p>
+        <div class="row" style="margin-bottom:10px"><button class="secondary small" id="btnRefreshChats" type="button">Muat Ulang Chat</button></div>
+        <div id="chatList"><p class="muted">Memuat…</p></div>
+      </div>
+    </section>
+
+    <!-- ============ LOG ============ -->
+    <section class="page" id="page-log">
+      <div class="card">
+        <h2>Log WhatsApp <span class="live-tag">LIVE</span></h2>
+        <div class="row" style="margin-bottom:8px">
+          <input id="logFilter" type="text" placeholder="Filter log (teks)…" style="flex:1;min-width:160px;margin:0">
+          <select id="logTagFilter" style="flex:0 0 130px;margin:0"><option value="all">Semua level</option><option value="info">info</option><option value="warn">warn</option><option value="error">error</option></select>
+          <button id="btnRefreshLogs" class="secondary" type="button"><span class="spinner"></span>Muat Ulang Log</button>
+          <span class="muted">Diperbarui otomatis tiap 5 detik.</span>
+        </div>
+        <pre id="logBox">Memuat…</pre>
+      </div>
+    </section>
+
+    <!-- ============ PENGATURAN ============ -->
+    <section class="page" id="page-settings">
+      <div class="grid2">
+        <div class="card">
+          <h2>Edit Panel</h2>
+          <label>Judul</label><input id="siteTitleInput" type="text" maxlength="120">
+          <label>Heading</label><input id="siteHeadingInput" type="text" maxlength="200">
+          <label>Teks</label><textarea id="siteTextInput" rows="2" maxlength="500"></textarea>
+          <label>Warna tema</label><input id="siteThemeInput" type="text" placeholder="#ff6b1a" maxlength="7" pattern="#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?" title="Warna hex, contoh #ff6b1a">
+          <button id="btnSaveSite" type="button"><span class="spinner"></span>Simpan Tampilan</button>
+          <span id="siteMsg" class="muted"></span>
+        </div>
+        <div class="card">
+          <h2>Nama Bot &amp; Public URL</h2>
+          <p class="muted">Semua balasan pelanggan ditangani AI Customer Service (halaman AI). Pesan welcome dikirim sekali ke setiap pelanggan baru pada pesan pertama mereka. Pesan goodbye tidak lagi dipakai.</p>
+          <label>Nama bot</label><input id="botNameInput" type="text" placeholder="Bot WhatsApp" maxlength="80">
+          <label>Public URL</label><input id="publicUrlInput" type="text" placeholder="https://..." maxlength="300" pattern="https?://.*" title="Harus diawali http:// atau https://, contoh https://bot.contoh.id">
+          <label>Pesan Welcome</label><textarea id="welcomeMessageInput" rows="3" maxlength="1000" placeholder="Halo! Selamat datang di Jasa Sumur Bor..."></textarea>
+          <p class="muted">Dikirim sekali ke setiap pelanggan baru pada pesan pertama mereka. Kosongkan bila tidak ingin mengirim pesan welcome.</p>
+          <p class="muted">Harus diawali http:// atau https:// — contoh: https://bot.contoh.id</p>
+          <button id="btnSaveSettings" type="button"><span class="spinner"></span>Simpan Pengaturan</button>
+          <span id="settingsMsg" class="muted"></span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Ganti Password Panel</h2>
+        <p class="muted">Password baru minimal 8 karakter dan harus berbeda dari password saat ini. Setelah berhasil, <b>semua sesi dicabut</b> dan Anda harus login ulang dengan password baru.</p>
+        <label>Password saat ini</label><input id="pwCurrent" type="password" placeholder="Password panel saat ini" autocomplete="current-password" maxlength="200">
+        <label>Password baru (min. 8 karakter)</label><input id="pwNew" type="password" placeholder="Password baru, minimal 8 karakter" autocomplete="new-password" minlength="8" maxlength="200">
+        <label>Konfirmasi password baru</label><input id="pwConfirm" type="password" placeholder="Ulangi password baru" autocomplete="new-password" minlength="8" maxlength="200">
+        <button id="btnChangePassword" type="button"><span class="spinner"></span>Ganti Password</button>
+        <span id="pwChangeMsg" class="muted"></span>
+      </div>
+      <div class="card">
+        <h2>Latar Naruto — /naruto-bg.jpg</h2>
+        <p class="muted">Gambar latar <span class="mono">naruto-bg.jpg</span> di folder public panel. Pengaturan disimpan ke server (POST /api/site: bgEnabled, bgOpacity, bgBlur, bgDark). Mode gelap tetap menampilkan latar; mode terang memakai overlay yang lebih terang.</p>
+        <div class="switch-row"><label for="bgEnabled">Tampilkan latar Naruto</label><input id="bgEnabled" type="checkbox"></div>
+        <label>Opasitas latar: <b id="bgOpacityVal">…</b></label>
+        <input id="bgOpacity" type="range" min="0" max="100">
+        <label>Blur latar: <b id="bgBlurVal">…</b></label>
+        <input id="bgBlur" type="range" min="0" max="20">
+        <label>Kegelapan overlay: <b id="bgDarkVal">…</b></label>
+        <input id="bgDark" type="range" min="0" max="100">
+        <button id="btnSaveBg" type="button"><span class="spinner"></span>Simpan Latar</button>
+        <span id="bgMsg" class="muted"></span>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div id="toastWrap" aria-live="polite"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Link dari data pelanggan hanya jadi <a> bila http(s); skema lain
+   (mis. javascript:) atau teks biasa dirender sebagai teks — anti-XSS. */
+function safeHttpLink(url, label){
+  const u = String(url || '');
+  if (!/^https?:\/\//i.test(u)) return esc(label || u);
+  return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(label || u) + '</a>';
+}
+const fmtTime = (x) => { if (x == null || x === '') return ''; const d = new Date(x); if (Number.isNaN(d.getTime())) return String(x); return d.toLocaleString('id-ID', { timeZone:'Asia/Jakarta' }); };
+function normPhone(v){ let s = String(v == null ? '' : v).replace(/[^\d+]/g, ''); if (s.startsWith('+')) s = s.slice(1); s = s.replace(/\D/g, ''); if (s.startsWith('0')) s = '62' + s.slice(1); return s; }
+function toDatetimeLocal(x){ const d = new Date(x); if (Number.isNaN(d.getTime())) return ''; const parts = new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Jakarta', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false }).formatToParts(d); const g = (t) => parts.find((p) => p.type === t).value; return g('year') + '-' + g('month') + '-' + g('day') + 'T' + g('hour') + ':' + g('minute'); }
+let authRedirecting = false; // sesi habis: sekali saja arahkan ke login, jangan spam redirect dari tiap polling
+async function api(path, opts){
+  const res = await fetch(path, Object.assign({ headers:{ 'Content-Type':'application/json' } }, opts || {}));
+  if (res.status === 401 && !authRedirecting) {
+    authRedirecting = true;
+    const next = encodeURIComponent(location.pathname + location.search + location.hash);
+    location.href = '/login.html?next=' + next;
+  }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) { const e = new Error(data.error || ('HTTP ' + res.status)); e.status = res.status; throw e; }
+  return data;
+}
+/* Kembali ke panel lewat tombol Back (bfcache) setelah redirect 401:
+   izinkan redirect 401 lagi bila sesi masih habis. */
+window.addEventListener('pageshow', () => { authRedirecting = false; });
+function showToast(msg, kind){
+  const t = document.createElement('div');
+  t.className = 'toast' + (kind ? ' ' + kind : '');
+  const span = document.createElement('span');
+  span.textContent = msg;
+  t.appendChild(span);
+  const x = document.createElement('button');
+  x.className = 'toast-close';
+  x.type = 'button';
+  x.setAttribute('aria-label', 'Tutup notifikasi');
+  x.textContent = '✕';
+  x.onclick = (ev) => { ev.stopPropagation(); t.remove(); };
+  t.appendChild(x);
+  $('toastWrap').appendChild(t);
+  setTimeout(() => { if (!t.isConnected) return; t.classList.add('out'); setTimeout(() => t.remove(), 320); }, 3000);
+}
+/* Ripple on every button / card / stat-card / nav item */
+document.addEventListener('click', (ev) => {
+  const el = ev.target.closest('button, .card, .stat-card');
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  const s = document.createElement('span');
+  s.className = 'ripple';
+  const d = Math.max(r.width, r.height);
+  s.style.width = s.style.height = d + 'px';
+  s.style.left = (ev.clientX - r.left - d / 2) + 'px';
+  s.style.top = (ev.clientY - r.top - d / 2) + 'px';
+  el.appendChild(s);
+  setTimeout(() => s.remove(), 650);
+});
+function withLoading(btn, fn){
+  return async (...a) => {
+    if (!btn) return fn(...a);
+    btn.classList.add('loading'); btn.disabled = true;
+    try { return await fn(...a); } finally { btn.classList.remove('loading'); btn.disabled = false; }
+  };
+}
+/* ---- Modal konfirmasi (pengganti confirm() bawaan browser) ----
+   confirm() native diabaikan otomatis (return false) oleh browser
+   otomatis/headless, sehingga tombol "Keluar Panel" tidak pernah jalan.
+   Modal DOM ini selalu tampil dan bisa diklik di browser apa pun. */
+function confirmDialog(msg){
+  return new Promise((resolve) => {
+    const modal = $('confirmModal');
+    $('confirmMsg').textContent = msg;
+    modal.style.display = 'flex';
+    const onKey = (ev) => { if (ev.key === 'Escape') done(false); };
+    const done = (v) => {
+      modal.style.display = 'none';
+      document.removeEventListener('keydown', onKey);
+      $('confirmOk').onclick = null; $('confirmCancel').onclick = null; modal.onclick = null;
+      resolve(v);
+    };
+    $('confirmOk').onclick = () => done(true);
+    $('confirmCancel').onclick = () => done(false);
+    modal.onclick = (ev) => { if (ev.target === modal) done(false); };
+    document.addEventListener('keydown', onKey);
+    $('confirmOk').focus();
+  });
+}
+function confirmDelete(label){
+  return confirmDialog('Hapus ' + label + '? Tindakan ini tidak bisa dibatalkan.');
+}
+/* ---- Theme (dark/light, saved in browser) ---- */
+function applyTheme(){
+  const t = localStorage.getItem('naruto-theme') || 'dark';
+  document.body.setAttribute('data-theme', t);
+  $('themeBtn').textContent = t === 'dark' ? '☀️ Mode Terang' : '🌙 Mode Gelap';
+}
+$('themeBtn').onclick = () => {
+  const next = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('naruto-theme', next);
+  applyTheme();
+  showToast(next === 'dark' ? 'Mode gelap aktif — latar Naruto tetap tampil.' : 'Mode terang aktif.');
+};
+applyTheme();
+/* ---- Sidebar navigation with slide animation ---- */
+const pageTitles = { dashboard:'Dashboard', whatsapp:'WhatsApp', ai:'AI Customer Service', broadcast:'Broadcast & Jadwal', chat:'Chat', log:'Log', settings:'Pengaturan' };
+const LAST_PAGE_KEY = 'naruto-last-page';
+function pageFromHash(){
+  const h = (location.hash || '').replace(/^#/, '').split(/[/?#]/)[0];
+  return pageTitles[h] ? h : null;
+}
+function pageFromStorage(){
+  try { const s = localStorage.getItem(LAST_PAGE_KEY); return pageTitles[s] ? s : null; }
+  catch (_) { return null; }
+}
+function showPage(name, opts){
+  if (!pageTitles[name]) name = 'dashboard';
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.page === name));
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const page = $('page-' + name);
+  if (page) { void page.offsetWidth; page.classList.add('active'); }
+  $('topTitle').textContent = pageTitles[name] || name;
+  try { localStorage.setItem(LAST_PAGE_KEY, name); } catch (_) { /* abaikan */ }
+  if (!(opts && opts.fromHash)) {
+    const wantHash = '#' + name;
+    if (location.hash !== wantHash) {
+      if (opts && opts.push) history.pushState(null, '', wantHash);
+      else history.replaceState(null, '', wantHash);
+    }
+  }
+  closeSidebar();
+  const _wrap = document.querySelector('.wrap');
+  if (_wrap) _wrap.scrollTop = 0;
+  if (name === 'log') refreshLogs();
+  if (name === 'chat') refreshChats();
+  if (name === 'broadcast') { refreshScheduled(); }
+  if (name === 'ai') { refreshAiSettings(); refreshAiChats(); refreshAiHealth(); refreshAdminLog(); }
+  if (name === 'whatsapp') refreshQr(true);
+}
+document.querySelectorAll('.nav-item').forEach(b => b.onclick = () => showPage(b.dataset.page, { push: true }));
+window.addEventListener('hashchange', () => {
+  const p = pageFromHash();
+  if (p) { showPage(p, { fromHash: true }); return; }
+  /* Hash kosong / tidak dikenal (mis. halaman lama yang sudah dihapus,
+     atau Back ke URL tanpa hash): jangan diam — tampilkan fallback dan
+     normalisasi hash di URL (showPage tanpa fromHash menulis hash lewat
+     replaceState), supaya URL dan halaman yang tampil tidak pernah berbeda. */
+  showPage(pageFromStorage() || 'dashboard');
+});
+function closeSidebar(){ $('sidebar').classList.remove('open'); $('sidebarBackdrop').classList.remove('show'); }
+$('menuBtn').onclick = () => { const open = $('sidebar').classList.toggle('open'); $('sidebarBackdrop').classList.toggle('show', open); };
+$('sidebarClose').onclick = closeSidebar;
+$('sidebarBackdrop').onclick = closeSidebar;
+document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeSidebar(); });
+$('btnGoWa').onclick = () => showPage('whatsapp', { push: true });
+$('btnGoBc').onclick = () => showPage('broadcast', { push: true });
+$('btnRefreshNow').onclick = withLoading($('btnRefreshNow'), async () => { await refreshStatus(); await refreshQr(true); await refreshLogs(); await refreshChats(); showToast('Data live diperbarui.', 'ok'); });
+
+/* ---- Background controls ---- */
+// Tanpa nilai palsu: semua null sampai /api/site mengembalikan nilai asli.
+// Label menampilkan "…" selama memuat; slider baru diisi dari nilai server.
+let bg = { bgEnabled:null, bgOpacity:null, bgBlur:null, bgDark:null };
+let bgLoaded = false;
+function applyBg(){
+  if (bg.bgEnabled !== null) document.body.classList.toggle('bg-off', !bg.bgEnabled);
+  if (bg.bgOpacity !== null) $('bgLayer').style.opacity = (bg.bgOpacity / 100).toString();
+  if (bg.bgBlur !== null) $('bgLayer').style.filter = 'blur(' + bg.bgBlur + 'px)';
+  if (bg.bgDark !== null) $('bgOverlay').style.opacity = (bg.bgDark / 100).toString();
+  if (bg.bgEnabled !== null) $('bgEnabled').checked = !!bg.bgEnabled;
+  if (bg.bgOpacity !== null) { $('bgOpacity').value = bg.bgOpacity; $('bgOpacityVal').textContent = bg.bgOpacity + '%'; }
+  else $('bgOpacityVal').textContent = '…';
+  if (bg.bgBlur !== null) { $('bgBlur').value = bg.bgBlur; $('bgBlurVal').textContent = bg.bgBlur + 'px'; }
+  else $('bgBlurVal').textContent = '…';
+  if (bg.bgDark !== null) { $('bgDark').value = bg.bgDark; $('bgDarkVal').textContent = bg.bgDark + '%'; }
+  else $('bgDarkVal').textContent = '…';
+}
+function readBgInputs(){
+  bg.bgEnabled = $('bgEnabled').checked;
+  bg.bgOpacity = parseInt($('bgOpacity').value, 10) || 0;
+  bg.bgBlur = parseInt($('bgBlur').value, 10) || 0;
+  bg.bgDark = parseInt($('bgDark').value, 10) || 0;
+  applyBg();
+}
+['bgEnabled','bgOpacity','bgBlur','bgDark'].forEach(id => $(id).addEventListener('input', readBgInputs));
+$('btnSaveBg').onclick = withLoading($('btnSaveBg'), async () => {
+  if (!bgLoaded) { showToast('Latar masih memuat — tunggu sebentar lalu coba lagi.', 'err'); return; }
+  readBgInputs();
+  try {
+    await api('/api/site', { method:'POST', body: JSON.stringify({ bgEnabled:bg.bgEnabled, bgOpacity:bg.bgOpacity / 100, bgBlur:bg.bgBlur, bgDark:bg.bgDark / 100 }) });
+    $('bgMsg').textContent = 'Latar tersimpan.';
+    showToast('Pengaturan latar tersimpan.', 'ok');
+  } catch (e) {
+    $('bgMsg').textContent = 'Gagal menyimpan latar: ' + e.message;
+    showToast('Gagal menyimpan latar: ' + e.message, 'err');
+  }
+});
+
+/* ---- Live state ---- */
+let lastState = '';
+let qrBusy = false, qrLastFetch = 0, qrExpiresAt = null, lastQr = '', qrExpiredShown = false;
+let statusBusy = false;
+
+function parseQrExpiry(q){
+  if (typeof q.secondsLeft === 'number') return Date.now() + (q.secondsLeft * 1000);
+  if (q.ttlSeconds) return Date.now() + (Number(q.ttlSeconds) * 1000);
+  if (q.expiresAt) return new Date(q.expiresAt).getTime();
+  if (q.qrExpiresAt) return new Date(q.qrExpiresAt).getTime();
+  if (q.expires_at) return new Date(q.expires_at).getTime();
+  if (q.ttl) return Date.now() + (Number(q.ttl) * 1000);
+  if (q.expiresIn) return Date.now() + (Number(q.expiresIn) * 1000);
+  if (q.expiresInSeconds) return Date.now() + (Number(q.expiresInSeconds) * 1000);
+  return null; // fallback di bawah: ~25 detik sejak fetch
+}
+function qrRemainingMs(){
+  if (!qrExpiresAt) return null;
+  return qrExpiresAt - Date.now();
+}
+function updateQrCountdown(){
+  const cd = $('qrCountdown');
+  if (lastState === 'connected') { cd.textContent = ''; $('qrHint').textContent = ''; return; }
+  if (!lastQr) { cd.textContent = ''; return; }
+  const rem = qrRemainingMs();
+  if (rem == null) { cd.textContent = ''; return; }
+  const sec = Math.max(0, Math.ceil(rem / 1000));
+  cd.textContent = sec > 0 ? '⏳ QR berlaku ' + sec + ' detik lagi' : 'QR kedaluwarsa, mengambil QR baru...';
+  cd.classList.toggle('low', sec > 0 && sec <= 10);
+  if (rem <= 0 && !qrExpiredShown) {
+    qrExpiredShown = true;
+    // Sembunyikan QR lama — jangan biarkan tampil seolah masih bisa di-scan
+    const wrap = document.querySelector('.qr-wrap');
+    if (wrap) wrap.classList.add('expired');
+    $('qrHint').textContent = 'QR kedaluwarsa, mengambil QR baru...';
+    showToast('QR kedaluwarsa, mengambil QR baru…');
+    refreshQr(true); // paksa ambil QR baru segera, tanpa tunggu jadwal polling
+  }
+}
+
+async function refreshStatus(){
+  if (statusBusy) return;
+  statusBusy = true;
+  try {
+    const s = await api('/api/status');
+    const wa = (s.bots || []).find((b) => b.name === 'whatsapp') || s.whatsapp || {};
+    const state = wa.state || s.state || 'unknown';
+    const badgeText = state;
+    $('topStatus').textContent = badgeText + (wa.connectedAs ? ' • ' + wa.connectedAs : '');
+    $('topDot').className = 'dot ' + state;
+    $('statWa').textContent = badgeText;
+    $('statWaSub').textContent = wa.detail || (state === 'connected' ? 'WhatsApp terhubung' : 'Menunggu login / QR');
+    const up = wa.uptime || (s.uptime != null ? Math.floor(s.uptime) + ' dtk (server)' : '–');
+    $('uptimeTop').textContent = up;
+    $('statUptime').textContent = up;
+    $('statAs').textContent = wa.connectedAs || '–';
+    $('statAsSub').textContent = state === 'connected' ? 'Terhubung' : 'Belum terhubung';
+    const mem = s.memory ? Math.round(s.memory.rss / 1048576) + ' MB' : '–';
+    const sys = s.systemMemory ? Math.round((s.systemMemory.total - s.systemMemory.free) / 1048576) + ' / ' + Math.round(s.systemMemory.total / 1048576) + ' MB' : '–';
+    $('statRam').textContent = mem;
+    $('statRamSub').textContent = 'Sistem: ' + sys;
+    let html = 'Uptime server: ' + (s.uptime != null ? Math.floor(s.uptime) + ' detik' : '–');
+    html += '<br>Memori proses: ' + mem;
+    html += '<br>Memori sistem: ' + sys;
+    html += '<br>Public URL: ' + esc(s.publicUrl || '–');
+    html += '<br>Port: ' + esc(s.port || '–');
+    if (wa.lastErrorCode != null) html += '<br><span class="err">Error terakhir WhatsApp: code ' + esc(wa.lastErrorCode) + ' — ' + esc(wa.lastError || '') + '</span>';
+    if (wa.connectedAs) html += '<br>Terhubung sebagai: ' + esc(wa.connectedAs);
+    $('serverStatus').innerHTML = html;
+    if (state !== lastState) {
+      const was = lastState;
+      lastState = state;
+      if (state === 'connected') {
+        lastQr = ''; qrExpiresAt = null;
+        showToast('WhatsApp terhubung' + (wa.connectedAs ? ' sebagai ' + wa.connectedAs : '') + '.', 'ok');
+        refreshQr(true);
+      } else if (was === 'connected' && state !== 'connected') {
+        showToast('WhatsApp terputus — kembali ke mode QR.', 'err');
+        refreshQr(true);
+      } else {
+        refreshQr(false);
+      }
+    }
+  } catch (e) {
+    $('topStatus').textContent = 'server tidak merespons';
+    $('topDot').className = 'dot error';
+    $('statWa').textContent = 'server tidak merespons';
+    $('serverStatus').textContent = 'Gagal memuat status: ' + e.message;
+  } finally { statusBusy = false; updateAdminWaUI(); }
+}
+
+async function refreshQr(force){
+  if (qrBusy) return;
+  if (lastState === 'connected' && !force) return; // hentikan polling QR saat sudah connected
+  if (!force && Date.now() - qrLastFetch < 2000) return;
+  qrBusy = true;
+  try {
+    const q = await api('/api/whatsapp/qr');
+    qrLastFetch = Date.now();
+    const state = q.state || lastState || 'waiting-qr';
+    if (state === 'connected' || q.connected) {
+      lastState = 'connected';
+      $('qrBox').style.display = '';
+      $('qrBox').innerHTML = '<p class="okmsg"><b>✅ Terhubung sebagai ' + esc(q.connectedAs || q.phone || 'WhatsApp') + '.</b><br>Tidak perlu scan QR.</p>';
+      $('qrCountdown').textContent = '';
+      $('qrHint').textContent = '';
+      $('pairingBox').style.display = 'none';
+      lastQr = ''; qrExpiresAt = null;
+      return;
+    }
+    // QR dan kode pairing tidak tampil bersamaan: saat pairing, sembunyikan QR.
+    const isPairing = state === 'pairing';
+    $('qrBox').style.display = isPairing ? 'none' : '';
+    if (state === 'error') {
+      // Error didahulukan: jangan biarkan QR lama menutupi pesan error.
+      $('qrBox').innerHTML = '<p class="err"><b>WhatsApp error.</b> Coba tekan Restart Bot. Bila terus gagal, lihat Log WhatsApp.</p>';
+      lastQr = '';
+    } else if (!isPairing) {
+      // HANYA qrDataUrl yang dipakai sebagai <img src>; string QR mentah tidak pernah jadi src.
+      const qrUrl = q.qrDataUrl || '';
+      if (qrUrl) {
+        const isNew = qrUrl !== lastQr;
+        if (isNew) {
+          lastQr = qrUrl;
+          qrExpiresAt = parseQrExpiry(q) || (Date.now() + 25000); // fallback: anggap kedaluwarsa ~25 detik
+          qrExpiredShown = false;
+          $('qrBox').innerHTML = '<div class="qr-wrap" id="qrWrap"><img src="' + esc(qrUrl) + '" alt="QR WhatsApp"><div class="qr-expired-overlay"><div style="font-size:28px">⌛</div><div>QR kedaluwarsa</div><div style="font-weight:600;font-size:13px">Mengambil QR baru…</div></div></div><p class="muted">Scan QR ini dengan WhatsApp di HP. QR diganti otomatis saat kedaluwarsa.</p>';
+          $('qrHint').textContent = 'QR diperbarui otomatis — jangan scan QR yang sudah kedaluwarsa.';
+        }
+        // QR sama: DOM tidak ditulis ulang, countdown saja yang diperbarui di bawah.
+      } else if (state === 'stopped') {
+        $('qrBox').innerHTML = '<p class="muted">Bot berhenti. Tekan <b>Start</b> untuk menampilkan QR.</p>';
+        lastQr = '';
+      } else {
+        $('qrBox').innerHTML = '<p class="muted">Menyiapkan QR…</p>';
+        if (!lastQr) $('qrCountdown').textContent = '';
+      }
+    }
+    if (q.pairingCode) {
+      $('pairingBox').style.display = 'block';
+      $('pairingCode').textContent = String(q.pairingCode).replace(/(.{4})/g, '$1-').replace(/-$/, '');
+      $('pairingExp').textContent = q.pairingExpiresAt ? 'Berlaku sampai ' + fmtTime(q.pairingExpiresAt) + '.' : '';
+    } else if (isPairing) {
+      $('pairingBox').style.display = 'block';
+      $('pairingCode').textContent = 'Menyiapkan kode…';
+      $('pairingExp').textContent = '';
+    } else {
+      $('pairingBox').style.display = 'none';
+    }
+    updateQrCountdown();
+  } catch (e) {
+    if (e.status === 404) {
+      $('qrBox').innerHTML = '<div class="unavailable">Endpoint QR belum tersedia di server.</div>';
+    } else {
+      $('qrBox').innerHTML = '<p class="err">Gagal memuat QR: ' + esc(e.message) + '</p>';
+    }
+  } finally { qrBusy = false; }
+}
+
+let lastLogs = [], logFilterText = '', logFilterTag = 'all';
+let logsLoaded = false; // gagal poll setelah muat pertama: pertahankan log lama + toast, jangan timpa dengan pesan error
+function renderLogs(){
+  const box = $('logBox');
+  const wasBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 30;
+  const prevTop = box.scrollTop;
+  let lines = lastLogs.slice();
+  if (logFilterTag !== 'all') lines = lines.filter((l) => String(l.level || '').toLowerCase() === logFilterTag);
+  if (logFilterText) { const q = logFilterText.toLowerCase(); lines = lines.filter((l) => (String(l.msg || '') + ' ' + String(l.tag || '')).toLowerCase().includes(q)); }
+  box.textContent = lines.length ? lines.map((l) => '[' + fmtTime(l.time) + '] [' + String(l.level).toUpperCase() + '] ' + l.msg).join('\n') : '(belum ada log WhatsApp)';
+  if (wasBottom) box.scrollTop = box.scrollHeight; else box.scrollTop = prevTop;
+}
+async function refreshLogs(){
+  try {
+    const d = await api('/api/logs?tag=whatsapp');
+    lastLogs = d.logs || [];
+    logsLoaded = true;
+    renderLogs();
+  } catch (e) {
+    if (!logsLoaded) {
+      if (e.status === 404) $('logBox').textContent = 'Log belum tersedia di server.';
+      else $('logBox').textContent = 'Gagal memuat log: ' + e.message;
+    } else showToast('Gagal memuat log: ' + e.message, 'err');
+  }
+}
+
+async function refreshSite(){
+  try {
+    const d = await api('/api/site');
+    const site = d.site || d;
+    if (site.title) { document.title = site.title + ' — Naruto'; }
+    if (site.heading) { $('siteHeading').textContent = site.heading; }
+    if (site.text) $('siteTextDash').textContent = site.text;
+    // Tema: terapkan sebagai warna aksen; kosong = biarkan tema saat ini.
+    if (site.theme) { document.documentElement.style.setProperty('--orange', site.theme); }
+    $('siteTitleInput').value = site.title || '';
+    $('siteHeadingInput').value = site.heading || '';
+    $('siteTextInput').value = site.text || '';
+    $('siteThemeInput').value = site.theme || '';
+    if (site.bgEnabled !== undefined) bg.bgEnabled = !!site.bgEnabled;
+    // Kontrak unit: server menyimpan 0..1, slider memakai 0..100 (%).
+    if (site.bgOpacity !== undefined) bg.bgOpacity = Math.round(Number(site.bgOpacity) * 100);
+    if (site.bgBlur !== undefined) bg.bgBlur = Number(site.bgBlur);
+    // bgDark bisa boolean (lama) atau angka 0..1 (kontrak baru).
+    if (site.bgDark !== undefined) bg.bgDark = (typeof site.bgDark === 'boolean') ? (site.bgDark ? 72 : 0) : Math.round(Number(site.bgDark) * 100);
+    bgLoaded = true;
+    applyBg();
+  } catch (e) { /* gagal memuat: biarkan label "…" — jangan tampilkan nilai palsu */ }
+}
+async function refreshSettings(){
+  try {
+    const d = await api('/api/settings');
+    $('botNameInput').value = d.botName || '';
+    $('publicUrlInput').value = d.publicUrl || '';
+    $('welcomeMessageInput').value = d.welcomeMessage || '';
+  } catch (e) { /* abaikan */ }
+}
+function unavailableRow(cols, label){
+  return '<tr><td colspan="' + cols + '"><div class="unavailable">' + esc(label) + ' belum tersedia di server.</div></td></tr>';
+}
+let schList = [];
+let editingScheduleId = null; // id jadwal yang sedang diedit; null = tambah baru
+function resetSchEdit(){ editingScheduleId = null; const b = $('btnAddSch'); if (b) b.innerHTML = '<span class="spinner"></span>Tambah Jadwal'; const c = $('btnCancelSchEdit'); if (c) c.style.display = 'none'; }
+let schLoaded = false; // gagal poll setelah muat pertama: pertahankan tabel lama + toast
+async function refreshScheduled(){
+  try {
+    const d = await api('/api/scheduled');
+    schList = d.scheduled || d.items || [];
+    schLoaded = true;
+    $('schTable').innerHTML = schList.length
+      ? schList.map((s) => '<tr><td>' + esc(s.to || s.number) + '</td><td>' + esc(fmtTime(s.time || s.when || '')) + '</td><td>' + esc(s.repeat || 'once') + '</td><td>' + esc(s.message) + '</td><td><button class="secondary small" data-edit-sch="' + esc(s.id) + '">Edit</button> <button class="secondary small" data-del-sch="' + esc(s.id) + '">Hapus</button></td></tr>').join('')
+      : '<tr><td colspan="5" class="muted">Belum ada pesan terjadwal.</td></tr>';
+  } catch (e) {
+    if (!schLoaded) $('schTable').innerHTML = e.status === 404 ? unavailableRow(5, 'Jadwal pesan') : '<tr><td colspan="5" class="err">Gagal memuat: ' + esc(e.message) + '</td></tr>';
+    else showToast('Gagal memuat jadwal: ' + e.message, 'err');
+  }
+}
+
+let chatsLoaded = false; // gagal poll setelah muat pertama: pertahankan daftar lama + toast
+async function refreshChats(){
+  try {
+    const d = await api('/api/whatsapp/chats');
+    const list = d.chats || d.items || [];
+    chatsLoaded = true;
+    $('chatList').innerHTML = list.length
+      ? list.map((c) => '<div class="card" style="animation:none"><b>' + esc(c.name || c.from || c.id || 'Chat') + '</b> <span class="muted">' + esc(fmtTime(c.time || c.lastTime || '')) + '</span><br><span class="muted">' + esc(c.lastMessage || c.message || '') + '</span></div>').join('')
+      : '<p class="muted">Belum ada chat terakhir.</p>';
+  } catch (e) {
+    if (!chatsLoaded) $('chatList').innerHTML = e.status === 404 ? '<div class="unavailable">Chat terakhir belum tersedia di server.</div>' : '<p class="err">Gagal memuat chat: ' + esc(e.message) + '</p>';
+    else showToast('Gagal memuat chat: ' + e.message, 'err');
+  }
+}
+
+/* ---- AI health: SATU sumber kebenaran (GET /api/ai/health, poll tiap 60 detik) ----
+   Dulu ada DUA sumber yang bisa bertentangan: tag atas halaman AI dibaca dari
+   /api/ai/settings (d.configured = statis "key ada di .env") sementara garis +
+   peringatan dibaca dari /api/ai/health (live). Bila key ada tapi endpoint
+   lambat/down (pernah timeout 8 detik dari VPS), tag atas bilang "AI
+   terhubung." sementara peringatan bilang "AI tidak terhubung" — persis
+   cacat yang terlihat 2026-12-01 18:32-18:34. Sekarang tag atas, garis, DAN
+   peringatan semuanya dirender dari SATU state (aiHealthState) yang hanya
+   ditulis refreshAiHealth(). Nomor urut (aiHealthSeq) membuat respons basi
+   dari cek yang lambat tidak bisa menimpa hasil cek yang lebih baru. */
+let aiHealthState = 'checking'; // 'checking' | 'ok' | 'bad' | 'error'
+let aiHealthDetail = '';
+let aiHealthCheckedAt = '';
+let aiHealthSeq = 0;
+function renderAiHealth(){
+  const line = $('aiHealthLine'), warn = $('aiHealthWarn'), tag = $('aiConfiguredTag');
+  if (!line) return;
+  if (aiHealthState === 'ok') {
+    line.innerHTML = 'AI: <span class="ai-health-ok">terhubung</span> &bull; dicek ' + aiHealthCheckedAt + ' WIB';
+    if (warn) warn.style.display = 'none';
+    if (tag) tag.textContent = 'AI terhubung.';
+  } else if (aiHealthState === 'bad') {
+    line.innerHTML = 'AI: <span class="ai-health-bad">tidak terhubung</span> &bull; dicek ' + aiHealthCheckedAt + ' WIB';
+    if (warn) { warn.style.display = 'block'; warn.textContent = '⚠️ AI tidak terhubung' + (aiHealthDetail ? ': ' + aiHealthDetail : ' — periksa konfigurasi AI di server.'); }
+    if (tag) tag.textContent = 'AI tidak terhubung — lihat peringatan di bawah.';
+  } else if (aiHealthState === 'error') {
+    line.innerHTML = 'AI: <span class="ai-health-bad">tidak bisa dicek</span> &bull; dicek ' + aiHealthCheckedAt + ' WIB';
+    if (warn) { warn.style.display = 'block'; warn.textContent = aiHealthDetail || '⚠️ Gagal memeriksa kesehatan AI.'; }
+    if (tag) tag.textContent = 'AI: tidak bisa dicek — lihat peringatan di bawah.';
+  } else {
+    line.textContent = 'AI: memeriksa…';
+    if (warn) warn.style.display = 'none';
+    if (tag) tag.textContent = 'AI: memeriksa…';
+  }
+}
+async function refreshAiHealth(){
+  const line = $('aiHealthLine');
+  if (!line) return;
+  const mySeq = ++aiHealthSeq; // hanya respons cek TERBARU yang boleh menulis DOM
+  const now = new Date().toLocaleTimeString('id-ID', { timeZone:'Asia/Jakarta', hour:'2-digit', minute:'2-digit', second:'2-digit' });
+  try {
+    const d = await api('/api/ai/health');
+    if (mySeq !== aiHealthSeq) return; // respons basi — ada cek yang lebih baru
+    const connected = d.ok === true || d.connected === true || d.healthy === true || d.status === 'ok' || d.status === 'connected' || d.status === 'up';
+    aiHealthCheckedAt = now;
+    if (connected) { aiHealthState = 'ok'; aiHealthDetail = ''; }
+    else {
+      aiHealthState = 'bad';
+      aiHealthDetail = d.configured === false ? 'AI belum terkonfigurasi (cek .env di server).' : (d.message || d.error || d.status || '');
+    }
+    renderAiHealth();
+  } catch (e) {
+    if (mySeq !== aiHealthSeq) return; // respons basi — ada cek yang lebih baru
+    aiHealthState = 'error';
+    aiHealthDetail = e.status === 404
+      ? '⚠️ Endpoint /api/ai/health belum tersedia di server (perlu route backend).'
+      : '⚠️ Gagal memeriksa kesehatan AI: ' + e.message;
+    aiHealthCheckedAt = now;
+    renderAiHealth();
+  }
+}
+
+/* ---- AI Customer Service ---- */
+let aiTestId = 't' + Math.random().toString(36).slice(2, 8);
+let aiLoaded = false;
+/* Nomor admin penerima pesanan (kartu di atas halaman AI). */
+let adminWaSaved = false;
+let adminWaValue = '';
+let adminWa2Value = '';
+function adminWaDisplayList(){ const list = [adminWaValue, adminWa2Value].filter(Boolean); return list.map(fmtWaDisplay).join(' dan '); }
+let adminLogList = [];
+let adminLogLoaded = false; // gagal poll setelah muat pertama: pertahankan riwayat lama + toast
+function fmtWaDisplay(v){ const d = String(v || '').replace(/\D/g, ''); if (!d) return ''; const rest = d.replace(/^62/, ''); return '+62 ' + rest.replace(/(\d{4})(?=\d)/g, '$1-'); }
+function fmtWibShort(x){ if (x == null || x === '') return ''; const d = new Date(x); if (Number.isNaN(d.getTime())) return String(x); return d.toLocaleString('id-ID', { timeZone:'Asia/Jakarta', day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' }); }
+function fmtWibClock(x){ if (x == null || x === '') return ''; const d = new Date(x); if (Number.isNaN(d.getTime())) return String(x); return d.toLocaleTimeString('id-ID', { timeZone:'Asia/Jakarta', hour:'2-digit', minute:'2-digit' }); }
+function adminKindLabel(k){ const m = { order:'PESANAN BARU', update:'UPDATE', test:'TES', manual:'MANUAL' }; const s = String(k || '').toLowerCase(); if (m[s]) return m[s]; const u = String(k || '').toUpperCase(); return u || 'PESANAN'; }
+/* Tampilkan/sembunyikan kotak peringatan + garis hijau, dan aktif/nonaktifkan tombol tes. */
+function updateAdminWaUI(){
+  const warn = $('adminWaWarnBox'), okLine = $('adminWaOkLine'), testBtn = $('btnTestAdminWa'), hint = $('adminWaHint');
+  if (!warn || !testBtn) return;
+  if (!aiLoaded) { warn.style.display = 'none'; okLine.style.display = 'none'; testBtn.disabled = true; if (hint) hint.textContent = 'Memuat pengaturan admin…'; return; }
+  if (adminWaSaved && adminWaValue) {
+    warn.style.display = 'none';
+    okLine.style.display = 'block';
+    okLine.textContent = '✅ Pesanan lengkap akan dikirim ke ' + adminWaDisplayList() + '.';
+  } else {
+    warn.style.display = 'block';
+    okLine.style.display = 'none';
+  }
+  const connected = lastState === 'connected';
+  testBtn.disabled = !(adminWaSaved && adminWaValue && connected);
+  if (hint) hint.textContent = !adminWaSaved ? 'Isi dan simpan nomor admin dulu untuk mengaktifkan tes kirim.' : (!connected ? 'WhatsApp belum terhubung — tes kirim butuh koneksi WhatsApp.' : 'Tes kirim mengirim satu ringkasan pesanan contoh ke semua nomor admin.');
+}
+async function refreshAdminLog(){
+  const box = $('adminLogList');
+  if (!box) return;
+  try {
+    const d = await api('/api/ai/admin/log');
+    const list = d.log || [];
+    adminLogList = list;
+    adminLogLoaded = true;
+    if (!list.length) { box.innerHTML = '<p class="muted">Belum ada pengiriman ke admin.</p>'; return; }
+    box.innerHTML = list.map((e) => {
+      const st = String(e.status || '').toLowerCase();
+      const isKeluhan = String(e.kind || '').toLowerCase() === 'keluhan';
+      const badge = (st === 'sent' || st === 'terkirim' || st === 'ok' || st === 'success')
+        ? '<span class="send-badge ok">Terkirim</span>'
+        : (st === 'failed' || st === 'gagal' || st === 'error')
+        ? '<span class="send-badge err">Gagal</span>'
+        : '<span class="send-badge wait">Menunggu</span>';
+      const kindBadge = isKeluhan ? ' <span class="complaint-badge">🚨 KELUHAN</span>' : '';
+      const complaintText = isKeluhan ? (e.text || e.complaintText || e.message || '') : '';
+      return '<div class="admin-log-row' + (isKeluhan ? ' complaint' : '') + '"><b>' + esc(e.customerName || e.customer || '-') + '</b> ' + badge + kindBadge
+        + '<br><span class="muted">' + esc(adminKindLabel(e.kind)) + ' • ' + esc(fmtWibShort(e.at || e.time || '')) + ' WIB • ke ' + esc(fmtWaDisplay(e.to) || e.to || '-') + '</span>'
+        + (complaintText ? '<br><span>' + esc(complaintText) + '</span>' : '')
+        + (e.error ? '<br><span class="err">' + esc(e.error) + '</span>' : '') + '</div>';
+    }).join('');
+  } catch (e) {
+    if (!adminLogLoaded) box.innerHTML = e.status === 404
+      ? '<div class="unavailable">Riwayat pengiriman belum tersedia di server (backend belum siap).</div>'
+      : '<p class="err">Gagal memuat riwayat: ' + esc(e.message) + '</p>';
+    else showToast('Gagal memuat riwayat pengiriman: ' + e.message, 'err');
+  }
+}
+async function refreshAiSettings(){
+  try {
+    const d = await api('/api/ai/settings');
+    const a = d.ai || {};
+    $('aiEnabled').checked = a.enabled !== false;
+    $('aiNameInput').value = a.aiName || '';
+    $('aiToneInput').value = a.tone || '';
+    $('aiGreetingInput').value = a.greeting || '';
+    // Nomor admin di kartu AI hanya tampil baca-saja (diambil dari settings
+    // yang sama); pengeditan hanya di kartu "Nomor Admin Penerima Pesanan".
+    const admins = Array.isArray(a.adminWas) && a.adminWas.length ? a.adminWas : (a.adminWa ? [a.adminWa] : []);
+    const ro = $('aiAdminWaReadOnly');
+    if (ro) ro.textContent = admins.length
+      ? ('Admin 1: ' + fmtWaDisplay(admins[0]) + (admins[1] ? ' • Admin 2: ' + fmtWaDisplay(admins[1]) : ' • Admin 2: belum diisi'))
+      : 'Belum ada nomor admin — isi di kartu "Nomor Admin Penerima Pesanan" di atas.';
+    // Temperatur: hanya isi bila server mengembalikannya — jangan tebak 0.8.
+    if (a.temperature != null) $('aiTempInput').value = a.temperature;
+    $('aiPromptInput').value = a.systemPrompt || '';
+    // Setelah berhasil dimuat, placeholder "memuat…" diganti hint asli.
+    $('aiNameInput').placeholder = 'Jasa Sumur Bor';
+    $('aiToneInput').placeholder = 'Ramah, santai, dan sopan';
+    $('aiGreetingInput').placeholder = 'Sapa dengan hangat…';
+    $('aiTempInput').placeholder = '0.8';
+    $('aiPromptInput').placeholder = 'Instruksi utama AI…';
+    // Tag atas TIDAK lagi ditulis dari d.configured (statis, "key ada di .env")
+    // — satu sumber kebenaran: renderAiHealth() dari hasil live /api/ai/health.
+    renderAiHealth();
+    const adminSet = (d.adminWaSet !== undefined) ? !!d.adminWaSet : !!a.adminWa;
+    $('aiAdminWaWarn').style.display = adminSet ? 'none' : 'block';
+    // Sinkronkan kartu "Nomor Admin Penerima Pesanan" di atas halaman AI.
+    adminWaValue = a.adminWa || '';
+    adminWa2Value = a.adminWa2 || (admins[1] || '');
+    adminWaSaved = adminSet && !!adminWaValue;
+    const aw = $('adminWaInput');
+    if (aw) { aw.value = adminWaValue; aw.disabled = false; aw.placeholder = '6281234567890'; }
+    const aw2 = $('adminWa2Input');
+    if (aw2) { aw2.value = adminWa2Value; aw2.disabled = false; aw2.placeholder = '6281234567890 (opsional)'; }
+    aiLoaded = true;
+    updateAdminWaUI();
+  } catch (e) { $('aiMsg').textContent = 'Gagal memuat pengaturan AI: ' + e.message; updateAdminWaUI(); }
+}
+let aiChatsList = [];
+let aiChatsLoaded = false; // true hanya setelah /api/ai/chats pertama berhasil — sebelum itu, JANGAN tampilkan "Belum ada chat pelanggan."
+let aiChatSearchText = '';
+let aiChatStatusFilter = 'all';
+const LEAD_STATUSES = ['baru', 'dihubungi', 'selesai'];
+function leadStatusOf(c){ return LEAD_STATUSES.includes(c.leadStatus || c.status) ? (c.leadStatus || c.status) : 'baru'; }
+function leadPhoneOf(c){ return c.phone || c.number || (c.jid ? String(c.jid).replace(/@.*$/, '') : ''); }
+function leadProgressOf(c){
+  const filled = (c.fieldsCollected != null ? c.fieldsCollected : (c.filled != null ? c.filled : 0));
+  const total = (c.fieldsTotal != null ? c.fieldsTotal : 14);
+  return filled + '/' + total;
+}
+function buildLeadSummary(c){
+  if (c.leadSummary) return String(c.leadSummary);
+  const lines = [
+    'Lead: ' + (c.name || c.pushName || c.jid || '-'),
+    'WA: ' + (leadPhoneOf(c) || c.jid || '-'),
+    'Status: ' + leadStatusOf(c),
+    'Formulir: ' + leadProgressOf(c),
+    'Pesan: ' + (c.messages != null ? c.messages : (c.messageCount != null ? c.messageCount : '-')),
+    'Terakhir: ' + fmtTime(c.updatedAt || c.lastTime || '')
+  ];
+  const fields = c.fields || c.form || null;
+  if (fields && typeof fields === 'object') {
+    Object.keys(fields).forEach((k) => { if (fields[k] !== '' && fields[k] != null) lines.push(k + ': ' + fields[k]); });
+  }
+  return lines.join('\n');
+}
+async function copyLeadText(text){
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (_) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (__) { ok = false; }
+    ta.remove(); return ok;
+  }
+}
+/* ---- Presisi formulir: grid per-field, serlok, keluhan, penolakan ---- */
+/* Urutan field mengikuti FORM_ORDER backend (titikLokasi = serlok). */
+const FORM_ORDER_UI = ['namaAsli','nomorWa','dusun','desa','kecamatan','kota','titikLokasi','kebutuhan','kedalaman','sumberAir','kondisiTanah','pompa','jadwalSurvei'];
+const FORM_LABELS_UI = { namaAsli:'Nama asli', nomorWa:'Nomor WA', dusun:'Dusun', desa:'Desa/Kel.', kecamatan:'Kecamatan', kota:'Kota/Kab.', titikLokasi:'Titik lokasi', kebutuhan:'Kebutuhan', kedalaman:'Kedalaman', sumberAir:'Sumber air', kondisiTanah:'Kondisi tanah', pompa:'Pompa', jadwalSurvei:'Jadwal survei' };
+/* Semua 14 field yang dihitung backend (PROFILE_FIELDS, termasuk alamat) — dipakai di tabel detail. */
+const PROFILE_FIELDS_UI = ['namaAsli','nomorWa','alamat','dusun','desa','kecamatan','kota','titikLokasi','kebutuhan','kedalaman','sumberAir','kondisiTanah','pompa','jadwalSurvei'];
+const PROFILE_LABELS_UI = Object.assign({}, FORM_LABELS_UI, { alamat:'Alamat lengkap' });
+function profileOf(c){ return (c && c.profile && typeof c.profile === 'object') ? c.profile : {}; }
+function truncVal(v, n){ const s = String(v == null ? '' : v).trim(); if (!s) return ''; const m = n || 28; return s.length > m ? s.slice(0, m) + '…' : s; }
+function fieldLabelUI(f){ return FORM_LABELS_UI[f] || PROFILE_LABELS_UI[f] || f; }
+/* Aturan terisi titikLokasi sama seperti backend (isFieldFilled): serlok live, atau
+   link-only yang sudah dikonfirmasi eksplisit pelanggan. */
+function isFieldFilledUI(c, f){
+  const p = profileOf(c);
+  if (f === 'titikLokasi') {
+    if (!p.titikLokasi) return false;
+    if (c.serlokType === 'live') return true;
+    if (c.serlokType === 'link-only' && c.serlokConfirmedLinkOnly === true) return true;
+    return false;
+  }
+  return !!p[f];
+}
+function serlokHtml(c){
+  const t = c.serlokType || '';
+  const link = c.serlokLink || '';
+  const linkA = link ? ' ' + safeHttpLink(link, 'Buka Maps') : '';
+  if (t === 'live') return '<div class="precision-line"><span class="serlok-pill live">📍 Serlok live</span>' + linkA + '</div>';
+  if (t === 'link-only') return '<div class="precision-line"><span class="serlok-pill link">🔗 Link saja — belum serlok</span>' + (c.serlokConfirmedLinkOnly ? ' <span class="muted">(pelanggan konfirmasi tidak bisa share lokasi)</span>' : '') + linkA + '</div>';
+  return '<div class="precision-line"><span class="serlok-pill none">— belum ada lokasi</span></div>';
+}
+function complaintHtml(c){
+  if (!c.hasComplaint) return '';
+  let line = '<div class="complaint-note"><span class="complaint-badge">🚨 Keluhan</span>';
+  if (c.lastComplaintAt) line += ' <span class="muted">' + esc(fmtWibShort(c.lastComplaintAt)) + ' WIB</span>';
+  if (c.complaintPending) line += '<br>⏳ Keluhan antre — belum terkirim ke admin.';
+  else if (c.complaintSentAt) line += '<br>✅ Keluhan terkirim ke admin • ' + esc(fmtWibShort(c.complaintSentAt)) + ' WIB';
+  line += '</div>';
+  return line;
+}
+function stepLineHtml(c){
+  const step = c.formStep ? ('⏳ sedang ditanya: <b>' + esc(fieldLabelUI(c.formStep)) + '</b>') : '<b>lengkap</b>';
+  return '<div class="precision-line">Langkah: ' + step + ' • Status: <b>' + esc(c.formState || '—') + '</b> • Intent terakhir: <b>' + esc(c.lastIntent || '—') + '</b></div>';
+}
+function rejectionsHtml(c, max){
+  const list = Array.isArray(c.validationRejections) ? c.validationRejections : [];
+  if (!list.length) return '';
+  const show = list.slice(-(max || 3));
+  return '<ul class="rej-list">' + show.map((r) => '<li>✖ Ditolak (' + esc(fieldLabelUI(r.field)) + '): ' + esc(r.reason || 'jawaban tidak valid') + (r.at ? ' <span class="muted">• ' + esc(fmtWibShort(r.at)) + ' WIB</span>' : '') + '</li>').join('') + '</ul>';
+}
+function fieldGridHtml(c){
+  const rejected = {};
+  (Array.isArray(c.validationRejections) ? c.validationRejections : []).forEach((r) => { if (r && r.field) rejected[r.field] = true; });
+  return '<div class="field-grid">' + FORM_ORDER_UI.map((f) => {
+    const filled = isFieldFilledUI(c, f);
+    const isCurrent = c.formStep === f;
+    const cls = isCurrent ? 'current' : (filled ? 'filled' : (rejected[f] ? 'invalid' : 'empty'));
+    const mark = isCurrent ? '⏳ ' : (filled ? '✅ ' : (rejected[f] ? '✖ ' : '○ '));
+    let val;
+    if (f === 'titikLokasi') val = c.serlokType === 'live' ? 'Serlok live' : (c.serlokType === 'link-only' ? 'Link saja' : (profileOf(c).titikLokasi ? truncVal(profileOf(c).titikLokasi, 24) : '—'));
+    else val = filled ? truncVal(profileOf(c)[f]) : (isCurrent ? 'sedang ditanya' : (rejected[f] ? 'ditolak' : '—'));
+    const full = f === 'titikLokasi' ? (c.serlokLink || profileOf(c).titikLokasi || '') : (profileOf(c)[f] || '');
+    return '<div class="fg-cell ' + cls + '"><div class="fg-label">' + mark + esc(fieldLabelUI(f)) + '</div><div class="fg-val" title="' + esc(full) + '">' + esc(val) + '</div></div>';
+  }).join('') + '</div>';
+}
+function renderAiChats(){
+  const box = $('aiChatList');
+  // Balapan muat: renderAiChats juga dipanggil dari kolom cari / filter status,
+  // yang bisa jalan SEBELUM fetch pertama selesai. Selama belum dimuat,
+  // tampilkan "Memuat…" — status kosong hanya boleh muncul setelah fetch
+  // selesai dan benar-benar mengembalikan daftar kosong.
+  if (!aiChatsLoaded) { box.innerHTML = '<p class="muted">Memuat…</p>'; return; }
+  const q = aiChatSearchText.trim().toLowerCase();
+  const list = aiChatsList.filter((c) => {
+    if (aiChatStatusFilter !== 'all' && leadStatusOf(c) !== aiChatStatusFilter) return false;
+    if (q) {
+      /* Cari juga di data alamat/formulir (dusun, desa, kecamatan, kota,
+         kebutuhan, alamat) + ringkasan lead, supaya mis. "Tumpang"
+         menemukan lead yang desanya Tumpang. Tetap .includes() biasa —
+         tanpa RegExp, jadi karakter regex / query kosong / input sangat
+         panjang tetap aman. */
+      const p = profileOf(c);
+      const addrParts = ['alamat', 'dusun', 'desa', 'kecamatan', 'kota', 'kebutuhan'].map((f) => (p[f] == null ? '' : String(p[f])));
+      const hay = ((c.name || '') + ' ' + (c.pushName || '') + ' ' + (c.jid || '') + ' ' + leadPhoneOf(c) + ' ' + addrParts.join(' ') + ' ' + (c.leadSummary || '')).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  box.innerHTML = list.length
+    ? list.map((c) => {
+        const st = leadStatusOf(c);
+        const opts = LEAD_STATUSES.map((s) => '<option value="' + s + '"' + (s === st ? ' selected' : '') + '>' + s.charAt(0).toUpperCase() + s.slice(1) + '</option>').join('');
+        const filled = (c.fieldsCollected != null ? c.fieldsCollected : (c.filled != null ? c.filled : 0));
+        const total = (c.fieldsTotal != null ? c.fieldsTotal : 14);
+        const complete = total > 0 && filled >= total;
+        const sentAt = c.adminSentAt || c.adminSent || null;
+        const sendStatus = String(c.adminSendStatus || c.adminStatus || '').toLowerCase();
+        let deliveryHtml = '';
+        if (sendStatus === 'sent' || sendStatus === 'terkirim' || sendStatus === 'ok') deliveryHtml = '<div class="admin-delivery">📲 Terkirim ke admin' + (sentAt ? ' • ' + esc(fmtWibClock(sentAt)) + ' WIB' : '') + '</div>';
+        else if (sendStatus === 'failed' || sendStatus === 'gagal' || sendStatus === 'error') deliveryHtml = '<div class="admin-delivery">❌ Gagal terkirim' + (c.adminSendError ? ' — ' + esc(c.adminSendError) : '') + '</div>';
+        else if (!adminWaSaved) deliveryHtml = '<div class="admin-delivery">⏳ Menunggu nomor admin</div>';
+        else if (complete) deliveryHtml = '<div class="admin-delivery">⏳ Belum terkirim ke admin</div>';
+        else deliveryHtml = '<div class="admin-delivery muted">Menunggu data lengkap (' + esc(filled + '/' + total) + ')</div>';
+        const sendBtn = complete
+          ? ' <button class="small" data-send-admin="' + esc(c.jid) + '" type="button"' + ((adminWaSaved && lastState === 'connected') ? '' : ' disabled title="Isi nomor admin dan pastikan WhatsApp terhubung"') + '>' + ((sendStatus === 'sent' || sendStatus === 'terkirim') ? 'Kirim Ulang ke Admin' : 'Kirim ke Admin') + '</button>'
+          : '';
+        const viewBtn = ' <button class="secondary small" data-view-ai-chat="' + esc(c.jid) + '" type="button"><span class="spinner"></span>Lihat Detail</button>';
+        const complaintBtn = c.hasComplaint
+          ? ' <button class="secondary small" data-send-complaint="' + esc(c.jid) + '" type="button"' + ((adminWaSaved && lastState === 'connected') ? '' : ' disabled title="Isi nomor admin dan pastikan WhatsApp terhubung"') + '><span class="spinner"></span>🚨 Kirim Keluhan ke Admin</button>'
+          : '';
+        return '<div class="card" style="animation:none"><b>' + esc(c.name || c.pushName || c.jid) + '</b>'
+          + '<span class="lead-badge st-' + st + '">' + st.charAt(0).toUpperCase() + st.slice(1) + '</span>'
+          + '<br><span class="muted">' + esc(leadPhoneOf(c) || c.jid || '') + ' • ' + esc(c.jid || '') + '</span>'
+          + '<br><span class="muted">Formulir: ' + esc(leadProgressOf(c)) + ' • ' + esc(c.messages != null ? c.messages : (c.messageCount || 0)) + ' pesan • terakhir ' + esc(fmtTime(c.updatedAt || c.lastTime || '')) + '</span>'
+          + stepLineHtml(c)
+          + complaintHtml(c)
+          + serlokHtml(c)
+          + fieldGridHtml(c)
+          + rejectionsHtml(c, 3)
+          + deliveryHtml
+          + '<div class="row" style="margin-top:8px"><select class="lead-status-sel" data-lead-status="' + esc(c.jid) + '" title="Ubah status lead">' + opts + '</select>'
+          + ' <button class="secondary small" data-copy-lead="' + esc(c.jid) + '" type="button">Salin Lead</button>'
+          + viewBtn + complaintBtn
+          + ' <button class="secondary small" data-del-ai-chat="' + esc(c.jid) + '" type="button">Hapus Memori</button>' + sendBtn + '</div></div>';
+      }).join('')
+    : '<p class="muted">' + (aiChatsList.length ? 'Tidak ada lead yang cocok dengan filter.' : 'Belum ada chat pelanggan.') + '</p>';
+}
+async function refreshAiChats(){
+  try {
+    const d = await api('/api/ai/chats');
+    aiChatsList = d.chats || [];
+    aiChatsLoaded = true;
+    renderAiChats();
+  } catch (e) {
+    if (!aiChatsLoaded) $('aiChatList').innerHTML = e.status === 404 ? '<div class="unavailable">Memori AI belum tersedia di server.</div>' : '<p class="err">Gagal memuat: ' + esc(e.message) + '</p>';
+    else showToast('Gagal memuat chat pelanggan: ' + e.message, 'err'); // daftar lama dipertahankan, jangan timpa dengan pesan error
+  }
+}
+
+/* ---- Detail satu chat (GET /api/ai/chats/:jid): tabel 14 field + serlok + keluhan + penolakan + riwayat ---- */
+let aiDetailJid = null;
+function renderAiChatDetail(d){
+  const box = $('aiChatDetail');
+  if (!box) return;
+  const c = d.chat || {};
+  const serlok = d.serlok || {};
+  const p = profileOf(c);
+  const rejs = Array.isArray(d.validationRejections) ? d.validationRejections : (c.validationRejections || []);
+  const rows = PROFILE_FIELDS_UI.map((f) => {
+    const filled = isFieldFilledUI(c, f);
+    const isCurrent = c.formStep === f;
+    const val = (f === 'titikLokasi') ? (serlok.link || p.titikLokasi || '') : (p[f] || '');
+    const cell = filled
+      ? ((f === 'titikLokasi' && val) ? safeHttpLink(val, truncVal(val, 60)) : esc(val))
+      : '—';
+    return '<tr><td>' + esc(PROFILE_LABELS_UI[f] || f) + (isCurrent ? ' ⏳ sedang ditanya' : '') + '</td><td>' + (filled ? '✅ ' : '○ ') + cell + '</td></tr>';
+  }).join('');
+  const serlokType = serlok.type || c.serlokType || '';
+  const serlokLink = serlok.link || c.serlokLink || '';
+  const serlokBlock = serlokType === 'live'
+    ? '<span class="serlok-pill live">📍 Serlok live</span>' + (serlokLink ? ' ' + safeHttpLink(serlokLink, 'Buka di Google Maps') : '')
+    : serlokType === 'link-only'
+    ? '<span class="serlok-pill link">🔗 Link saja — belum serlok</span>' + (serlokLink ? ' ' + safeHttpLink(serlokLink, 'Buka link') : '') + ((serlok.confirmedLinkOnly || c.serlokConfirmedLinkOnly) ? ' <span class="muted">(sudah dikonfirmasi pelanggan)</span>' : '')
+    : '<span class="serlok-pill none">— belum ada lokasi</span>';
+  const msgs = Array.isArray(d.messages) ? d.messages : [];
+  const msgHtml = msgs.length
+    ? '<div class="msg-history">' + msgs.map((m) => {
+        const who = m.role === 'assistant' ? 'AI' : 'Pelanggan';
+        return '<div class="msg-bubble ' + (m.role === 'assistant' ? 'assistant' : 'user') + '"><div class="msg-meta"><b>' + who + '</b>' + (m.time ? ' • ' + esc(fmtWibShort(m.time)) + ' WIB' : '') + '</div>' + esc(m.content || m.text || '') + '</div>';
+      }).join('') + '</div>'
+    : '<p class="muted">Belum ada riwayat pesan.</p>';
+  const complaintBtn = c.hasComplaint
+    ? ' <button class="secondary small" data-send-complaint="' + esc(c.jid) + '" type="button"' + ((adminWaSaved && lastState === 'connected') ? '' : ' disabled title="Isi nomor admin dan pastikan WhatsApp terhubung"') + '><span class="spinner"></span>🚨 Kirim Keluhan ke Admin</button>'
+    : '';
+  box.innerHTML = '<div class="card" style="animation:none">'
+    + '<div class="row" style="justify-content:space-between"><b>🔍 Detail: ' + esc(c.name || c.pushName || c.jid || '') + '</b><button class="secondary small" id="aiChatDetailClose" type="button">✕ Tutup</button></div>'
+    + '<div class="muted">' + esc(leadPhoneOf(c) || c.jid || '') + ' • ' + esc(c.jid || '') + '</div>'
+    + stepLineHtml(c) + complaintHtml(c)
+    + '<h3>Serlok</h3><div class="precision-line">' + serlokBlock
+    + ((serlok.lat != null && serlok.lng != null) ? '<br><span class="muted">Koordinat: ' + esc(serlok.lat) + ', ' + esc(serlok.lng) + (serlok.at ? ' • ' + esc(fmtWibShort(serlok.at)) + ' WIB' : '') + '</span>' : '')
+    + '</div>'
+    + '<h3>Formulir (' + esc(leadProgressOf(c)) + ')</h3><div style="overflow-x:auto"><table class="detail-table"><tbody>' + rows + '</tbody></table></div>'
+    + (rejs.length ? '<h3>Penolakan validasi (' + rejs.length + ')</h3>' + rejectionsHtml({ validationRejections: rejs }, 10) : '<h3>Penolakan validasi</h3><p class="muted">Tidak ada jawaban yang ditolak.</p>')
+    + (c.summaryShownAt ? '<div class="precision-line">📋 Rangkuman terakhir ditampilkan: ' + esc(fmtWibShort(c.summaryShownAt)) + ' WIB</div>' : '')
+    + (d.summary ? '<h3>Ringkasan</h3><div style="white-space:pre-wrap;font-size:13.5px">' + esc(d.summary) + '</div>' : '')
+    + '<h3>Riwayat pesan (' + msgs.length + ')</h3>' + msgHtml
+    + (complaintBtn ? '<div class="row" style="margin-top:12px">' + complaintBtn + '</div>' : '')
+    + '</div>';
+  box.style.display = 'block';
+  const closeBtn = $('aiChatDetailClose');
+  if (closeBtn) closeBtn.onclick = closeAiChatDetail;
+  box.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+function closeAiChatDetail(){ const box = $('aiChatDetail'); if (box) { box.style.display = 'none'; box.innerHTML = ''; } aiDetailJid = null; }
+async function showAiChatDetail(jid, btn){
+  if (btn) { btn.classList.add('loading'); btn.disabled = true; }
+  try {
+    const d = await api('/api/ai/chats/' + encodeURIComponent(jid));
+    aiDetailJid = jid;
+    renderAiChatDetail(d);
+  } catch (e) {
+    showToast(e.status === 404 ? 'Detail chat tidak ditemukan (memori sudah dihapus?).' : 'Gagal memuat detail: ' + e.message, 'err');
+  } finally {
+    if (btn) { btn.classList.remove('loading'); btn.disabled = false; }
+  }
+}
+/* Kirim ulang keluhan satu chat ke admin (POST /api/ai/chats/:jid/send-complaint). */
+async function sendComplaintToAdmin(jid, btn){
+  if (!adminWaSaved || !adminWaValue) { showToast('Isi dan simpan nomor admin dulu.', 'err'); return; }
+  if (!(await confirmDialog('Kirim keluhan pelanggan ini ke admin ' + adminWaDisplayList() + '?'))) return;
+  if (btn) { btn.classList.add('loading'); btn.disabled = true; }
+  try {
+    const r = await api('/api/ai/chats/' + encodeURIComponent(jid) + '/send-complaint', { method:'POST', body: JSON.stringify({}) });
+    showToast(r && r.sent ? 'Keluhan terkirim ke admin.' : 'Keluhan dikirim ke admin.', 'ok');
+    refreshAiChats(); refreshAdminLog();
+    if (aiDetailJid === jid) showAiChatDetail(jid);
+  } catch (e) {
+    showToast(e.status === 404 ? 'Kirim keluhan belum tersedia di server (backend belum siap).' : 'Gagal mengirim keluhan: ' + e.message, 'err');
+  } finally {
+    if (btn) { btn.classList.remove('loading'); btn.disabled = false; }
+  }
+}
+function bindAi(){
+  /* ---- Kartu "Nomor Admin Penerima Pesanan" (di atas halaman AI) ---- */
+  $('btnFocusAdminWa').onclick = () => { const aw = $('adminWaInput'); aw.scrollIntoView({ behavior:'smooth', block:'center' }); aw.focus(); };
+  $('btnSaveAdminWa').onclick = withLoading($('btnSaveAdminWa'), async () => {
+    if (!aiLoaded) { showToast('Pengaturan AI masih memuat — tunggu sebentar lalu coba lagi.', 'err'); return; }
+    const adminWa = normPhone($('adminWaInput').value);
+    const adminWa2 = normPhone($('adminWa2Input').value);
+    if (!adminWa) { $('adminWaMsg').textContent = 'Isi nomor WA Admin 1 dulu.'; showToast('Isi nomor WA Admin 1 dulu.', 'err'); return; }
+    if (!/^62\d{8,13}$/.test(adminWa)) { $('adminWaMsg').textContent = 'Nomor WA Admin 1 tidak valid (10-15 digit, diawali 62).'; showToast('Nomor WA Admin 1 tidak valid (10-15 digit, diawali 62).', 'err'); return; }
+    if (adminWa2 && !/^62\d{8,13}$/.test(adminWa2)) { $('adminWaMsg').textContent = 'Nomor WA Admin 2 tidak valid (10-15 digit, diawali 62).'; showToast('Nomor WA Admin 2 tidak valid (10-15 digit, diawali 62).', 'err'); return; }
+    try {
+      const r = await api('/api/ai/settings', { method:'POST', body: JSON.stringify({ adminWa, adminWa2 }) });
+      const savedList = (r.ai && Array.isArray(r.ai.adminWas) && r.ai.adminWas.length) ? r.ai.adminWas : [adminWa].concat(adminWa2 ? [adminWa2] : []);
+      adminWaValue = (r.ai && r.ai.adminWa) || savedList[0] || adminWa;
+      adminWa2Value = (r.ai && r.ai.adminWa2) || savedList[1] || '';
+      adminWaSaved = true;
+      $('adminWaMsg').textContent = 'Tersimpan.';
+      showToast('Nomor admin tersimpan: ' + adminWaDisplayList() + '.', 'ok');
+      refreshAiSettings();
+    } catch (e) { $('adminWaMsg').textContent = 'Gagal: ' + e.message; showToast('Gagal menyimpan nomor admin: ' + e.message, 'err'); }
+  });
+  $('btnTestAdminWa').onclick = withLoading($('btnTestAdminWa'), async () => {
+    if (!adminWaSaved || !adminWaValue) { showToast('Isi dan simpan nomor admin dulu.', 'err'); return; }
+    try {
+      const r = await api('/api/ai/admin/test', { method:'POST', body: JSON.stringify({}) });
+      const tos = (r && Array.isArray(r.tos) && r.tos.length) ? r.tos : [((r && r.to) || adminWaValue)];
+      if (r && r.sent) { showToast('Pesanan tes terkirim ke ' + tos.map(fmtWaDisplay).join(' dan ') + (r.partial ? ' (sebagian admin gagal — cek riwayat).' : '.'), 'ok'); }
+      else showToast('Tes kirim selesai, tapi server tidak mengonfirmasi terkirim.', 'err');
+      refreshAdminLog();
+    } catch (e) {
+      showToast(e.status === 404 ? 'Tes kirim belum tersedia di server (backend belum siap).' : 'Gagal tes kirim: ' + e.message, 'err');
+      refreshAdminLog();
+    }
+  });
+  $('btnSaveAi').onclick = withLoading($('btnSaveAi'), async () => {
+    if (!aiLoaded) { showToast('Pengaturan AI masih memuat — tunggu sebentar lalu coba lagi.', 'err'); return; }
+    // Nomor admin TIDAK disimpan dari sini lagi: hanya dari kartu
+    // "Nomor Admin Penerima Pesanan" (Admin 1 + Admin 2).
+    try {
+      const temp = parseFloat($('aiTempInput').value);
+      const payload = { enabled:$('aiEnabled').checked, aiName:$('aiNameInput').value, tone:$('aiToneInput').value, greeting:$('aiGreetingInput').value, systemPrompt:$('aiPromptInput').value };
+      if (Number.isFinite(temp)) payload.temperature = temp; // kosong = jangan kirim tebakan
+      await api('/api/ai/settings', { method:'POST', body: JSON.stringify(payload) });
+      $('aiMsg').textContent = 'Tersimpan.'; showToast('Pengaturan AI tersimpan.', 'ok'); refreshAiSettings();
+    } catch (e) { $('aiMsg').textContent = 'Gagal: ' + e.message; showToast('Gagal menyimpan AI: ' + e.message, 'err'); }
+  });
+  $('btnAiHealthCheck').onclick = withLoading($('btnAiHealthCheck'), async () => { await refreshAiHealth(); });
+  $('btnExportLeads').onclick = () => {
+    // Unduh sebagai file, bukan fetch yang dibuang.
+    const a = document.createElement('a');
+    a.href = '/api/ai/leads.csv';
+    a.download = 'leads.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  $('aiChatSearch').addEventListener('input', () => { aiChatSearchText = $('aiChatSearch').value; renderAiChats(); });
+  $('aiChatStatusFilter').addEventListener('change', () => { aiChatStatusFilter = $('aiChatStatusFilter').value; renderAiChats(); });
+  $('btnAiTest').onclick = withLoading($('btnAiTest'), async () => {
+    const message = $('aiTestMsg').value.trim();
+    if (!message) { showToast('Isi pesan tes dulu.', 'err'); return; }
+    try {
+      const r = await api('/api/ai/test', { method:'POST', body: JSON.stringify({ message, name:$('aiTestName').value.trim(), testId: aiTestId }) });
+      const prog = r.memory && r.memory.progress ? ('Data terkumpul: ' + r.memory.progress.filled + '/' + r.memory.progress.total) : '';
+      const extra = [];
+      if (r.intent) extra.push('Intent: ' + r.intent);
+      if (r.formStep) extra.push('Langkah: ' + (FORM_LABELS_UI[r.formStep] || r.formStep));
+      else if (r.formState === 'done' || r.formState === 'confirming') extra.push('Langkah: lengkap');
+      if (r.formState) extra.push('Status: ' + r.formState);
+      if (r.serlok && r.serlok.type) extra.push('Serlok: ' + (r.serlok.type === 'live' ? 'live' : 'link saja'));
+      if (r.memory && Array.isArray(r.memory.validationRejections) && r.memory.validationRejections.length) extra.push('Ditolak: ' + r.memory.validationRejections.map((x) => (x.field || '') + ' — ' + (x.reason || '')).join(' | '));
+      $('aiTestOut').innerHTML = '<div class="card" style="animation:none"><b>AI:</b><div style="white-space:pre-wrap;margin:6px 0">' + esc(r.reply || '') + '</div><span class="muted">' + esc(prog) + (r.source ? ' • sumber: ' + esc(r.source) : '') + (extra.length ? '<br>' + esc(extra.join(' • ')) : '') + '</span></div>';
+      $('aiTestMsg').value = '';
+    } catch (e) { $('aiTestOut').innerHTML = '<p class="err">Gagal menguji AI: ' + esc(e.message) + '</p>'; }
+  });
+  $('btnAiTestReset').onclick = () => { aiTestId = 't' + Math.random().toString(36).slice(2, 8); $('aiTestOut').innerHTML = ''; $('aiTestMsg').value = ''; showToast('Percakapan tes direset (memori tes baru).', 'ok'); };
+  $('btnRefreshAiChats').onclick = withLoading($('btnRefreshAiChats'), async () => refreshAiChats());
+  $('aiChatDetail').addEventListener('click', async (ev) => {
+    if (ev.target.closest('#aiChatDetailClose')) { closeAiChatDetail(); return; }
+    const complaintBtn = ev.target.closest('[data-send-complaint]');
+    if (complaintBtn) { sendComplaintToAdmin(complaintBtn.getAttribute('data-send-complaint'), complaintBtn); }
+  });
+  $('aiChatList').addEventListener('click', async (ev) => {
+    const viewBtn = ev.target.closest('[data-view-ai-chat]');
+    if (viewBtn) { showAiChatDetail(viewBtn.getAttribute('data-view-ai-chat'), viewBtn); return; }
+    const complaintBtn = ev.target.closest('[data-send-complaint]');
+    if (complaintBtn) { sendComplaintToAdmin(complaintBtn.getAttribute('data-send-complaint'), complaintBtn); return; }
+    const sendBtn = ev.target.closest('[data-send-admin]');
+    if (sendBtn) {
+      const jid = sendBtn.getAttribute('data-send-admin');
+      const c = aiChatsList.find((x) => String(x.jid) === jid);
+      if (!c) return;
+      if (!adminWaSaved || !adminWaValue) { showToast('Isi dan simpan nomor admin dulu.', 'err'); return; }
+      if (!(await confirmDialog('Kirim ringkasan pesanan ' + (c.name || c.pushName || jid) + ' ke admin ' + adminWaDisplayList() + '?'))) return;
+      sendBtn.classList.add('loading'); sendBtn.disabled = true;
+      try {
+        const r = await api('/api/ai/chats/' + encodeURIComponent(jid) + '/send-admin', { method:'POST', body: JSON.stringify({}) });
+        showToast(r && r.sent ? 'Ringkasan pesanan terkirim ke admin.' : 'Terkirim ke admin.', 'ok');
+        refreshAiChats(); refreshAdminLog();
+      } catch (e) { showToast(e.status === 404 ? 'Kirim ke admin belum tersedia di server (backend belum siap).' : 'Gagal mengirim ke admin: ' + e.message, 'err'); }
+      finally { sendBtn.classList.remove('loading'); sendBtn.disabled = false; }
+      return;
+    }
+    const copyBtn = ev.target.closest('[data-copy-lead]');
+    if (copyBtn) {
+      const c = aiChatsList.find((x) => String(x.jid) === copyBtn.getAttribute('data-copy-lead'));
+      if (!c) return;
+      const ok = await copyLeadText(buildLeadSummary(c));
+      showToast(ok ? 'Ringkasan lead disalin.' : 'Gagal menyalin lead.', ok ? 'ok' : 'err');
+      return;
+    }
+    const delBtn = ev.target.closest('[data-del-ai-chat]');
+    if (!delBtn) return;
+    if (!(await confirmDelete('memori chat ' + delBtn.getAttribute('data-del-ai-chat')))) return;
+    try { const delJid = delBtn.getAttribute('data-del-ai-chat'); await api('/api/ai/chats/' + encodeURIComponent(delJid), { method:'DELETE' }); if (aiDetailJid === delJid) closeAiChatDetail(); showToast('Memori chat dihapus.', 'ok'); refreshAiChats(); }
+    catch (e) { showToast('Gagal menghapus: ' + e.message, 'err'); }
+  });
+  $('aiChatList').addEventListener('change', async (ev) => {
+    const sel = ev.target.closest('[data-lead-status]');
+    if (!sel) return;
+    const jid = sel.getAttribute('data-lead-status');
+    const prev = (aiChatsList.find((x) => String(x.jid) === jid) || {}).leadStatus;
+    const next = sel.value;
+    sel.disabled = true;
+    try {
+      await api('/api/ai/chats/' + encodeURIComponent(jid) + '/status', { method:'PATCH', body: JSON.stringify({ status: next }) });
+      const c = aiChatsList.find((x) => String(x.jid) === jid);
+      if (c) { c.leadStatus = next; c.status = next; }
+      showToast('Status lead diubah ke ' + next + '.', 'ok');
+      renderAiChats();
+    } catch (e) {
+      sel.value = prev || 'baru';
+      showToast('Gagal mengubah status: ' + e.message, 'err');
+    } finally { sel.disabled = false; }
+  });
+}
+
+/* ---- Event delegation: satu listener permanen per tbody ---- */
+function setupTableDelegation(){
+  $('schTable').addEventListener('click', async (ev) => {
+    const editBtn = ev.target.closest('[data-edit-sch]');
+    if (editBtn) { const s = schList.find((x) => String(x.id) === editBtn.getAttribute('data-edit-sch')); if (s) { editingScheduleId = s.id; $('schNumber').value = s.to || s.number || ''; $('schMessage').value = s.message || ''; $('schTime').value = toDatetimeLocal(s.time || s.when || ''); $('schRepeat').value = s.repeat || 'once'; $('btnAddSch').innerHTML = '<span class="spinner"></span>Simpan Perubahan'; $('btnCancelSchEdit').style.display = ''; $('schNumber').focus(); showToast('Mengedit jadwal — ubah lalu tekan Simpan Perubahan.'); } return; }
+    const delBtn = ev.target.closest('[data-del-sch]');
+    if (!delBtn) return;
+    if (!(await confirmDelete('jadwal ini'))) return;
+    try { await api('/api/scheduled?id=' + encodeURIComponent(delBtn.getAttribute('data-del-sch')), { method:'DELETE' }); showToast('Jadwal dihapus.', 'ok'); refreshScheduled(); }
+    catch (e) { showToast('Gagal menghapus: ' + e.message, 'err'); }
+  });
+}
+
+/* ---- Actions ---- */
+function bindActions(){
+  // Satu withLoading per tombol; setelah aksi, tunggu refresh status + QR.
+  const act = (path, label) => async () => {
+    try { $('ctrlMsg').textContent = label + '…'; await api(path, { method:'POST' }); $('ctrlMsg').textContent = label + ' berhasil.'; showToast(label + ' berhasil.', 'ok'); }
+    catch (e) { $('ctrlMsg').textContent = 'Gagal: ' + e.message; showToast('Gagal: ' + e.message, 'err'); }
+    await refreshStatus(); await refreshQr(true);
+  };
+  const waBase = () => '/api/whatsapp';
+  $('btnStart').onclick = withLoading($('btnStart'), () => act(waBase() + '/start', 'Start bot')());
+  $('btnStop').onclick = withLoading($('btnStop'), () => act(waBase() + '/stop', 'Stop bot')());
+  // Tidak ada tombol Reconnect terpisah: Restart Bot adalah satu-satunya aksi restart.
+  $('btnRestart').onclick = withLoading($('btnRestart'), () => act(waBase() + '/restart', 'Restart bot')());
+  $('btnLogout').onclick = withLoading($('btnLogout'), async () => {
+    if (!(await confirmDialog('Logout WhatsApp? Anda harus scan QR lagi untuk login.'))) return;
+    try {
+      const r = await api('/api/whatsapp/logout', { method:'POST' });
+      const msg = (r && r.message) || 'Logout berhasil.';
+      $('ctrlMsg').textContent = msg; showToast(msg, 'ok');
+      lastQr = ''; qrExpiresAt = null;
+    } catch (e) { $('ctrlMsg').textContent = e.status === 404 ? 'Logout belum tersedia di server.' : 'Gagal logout: ' + e.message; showToast($('ctrlMsg').textContent, 'err'); }
+    await refreshStatus(); await refreshQr(true);
+  });
+  $('btnPanelLogout').onclick = withLoading($('btnPanelLogout'), async () => {
+    if (!(await confirmDialog('Keluar dari panel? Anda harus login lagi untuk masuk.'))) return;
+    try { await fetch('/api/auth/logout', { method: 'POST' }); } catch (_) { /* sesi mungkin sudah berakhir - tetap lanjut ke halaman login */ }
+    location.href = '/login.html';
+  });
+  $('btnSysRestart').onclick = withLoading($('btnSysRestart'), async () => {
+    if (!(await confirmDialog('Restart server? Panel akan tidak merespons beberapa detik.'))) return;
+    try {
+      await api('/api/system/restart', { method:'POST' });
+      $('ctrlMsg').textContent = 'Server sedang restart…';
+      showToast('Server sedang restart, menunggu kembali online…');
+      const t0 = Date.now();
+      let online = false;
+      while (Date.now() - t0 < 60000) {
+        try { const h = await fetch('/health'); if (h.ok) { online = true; break; } } catch (_) { /* belum online */ }
+        await new Promise((r) => setTimeout(r, 2000));
+      }
+      if (online) { $('ctrlMsg').textContent = 'Server kembali online.'; showToast('Server kembali online', 'ok'); await refreshStatus(); }
+      else { $('ctrlMsg').textContent = 'Server belum merespons setelah 60 detik — coba refresh halaman.'; showToast('Server belum kembali online.', 'err'); }
+    } catch (e) { $('ctrlMsg').textContent = 'Gagal meminta restart: ' + e.message; showToast('Gagal meminta restart: ' + e.message, 'err'); }
+  });
+  $('logFilter').addEventListener('input', () => { logFilterText = $('logFilter').value; renderLogs(); });
+  $('logTagFilter').addEventListener('change', () => { logFilterTag = $('logTagFilter').value; renderLogs(); });
+  $('btnRefreshLogs').onclick = withLoading($('btnRefreshLogs'), async () => refreshLogs());
+  $('btnRefreshChats').onclick = withLoading($('btnRefreshChats'), async () => refreshChats());
+  $('pairingBtn').onclick = withLoading($('pairingBtn'), async () => {
+    const phone = normPhone($('phoneInput').value);
+    if (!phone) { $('loginMsg').textContent = 'Isi nomor HP dulu (format internasional tanpa +, contoh 6281234567890).'; return; }
+    $('qrBox').style.display = 'none'; lastQr = '';
+    $('pairingBox').style.display = 'block'; $('pairingCode').textContent = 'Menyiapkan kode…';
+    try {
+      const r = await api('/api/whatsapp/pairing', { method:'POST', body: JSON.stringify({ phone }) });
+      $('loginMsg').textContent = r.pending ? r.message : 'Kode pairing: ' + (r.code || '') + ' — masukkan di WhatsApp HP Anda.';
+      showToast('Kode pairing diminta.', 'ok');
+      await refreshQr(true); await refreshStatus();
+    } catch (e) { $('loginMsg').textContent = 'Gagal meminta kode pairing: ' + e.message; showToast('Gagal meminta kode pairing: ' + e.message, 'err'); refreshQr(true); /* tampilkan lagi QR setelah pairing gagal */ }
+  });
+  $('btnSaveSite').onclick = withLoading($('btnSaveSite'), async () => {
+    // Kontrak unit: bgOpacity/bgDark dikirim sebagai angka 0..1 (slider % / 100).
+    // Nilai latar hanya ikut dikirim bila sudah dimuat dari server (bgLoaded).
+    const payload = { title:$('siteTitleInput').value, heading:$('siteHeadingInput').value, text:$('siteTextInput').value };
+    if (bgLoaded) { readBgInputs(); payload.bgEnabled = bg.bgEnabled; payload.bgOpacity = bg.bgOpacity / 100; payload.bgBlur = bg.bgBlur; payload.bgDark = bg.bgDark / 100; }
+    const theme = $('siteThemeInput').value.trim();
+    if (theme) payload.theme = theme; // tema kosong = biarkan tema saat ini, jangan kirim string kosong
+    try {
+      await api('/api/site', { method:'POST', body: JSON.stringify(payload) });
+      $('siteMsg').textContent = 'Tersimpan.'; showToast('Tampilan tersimpan.', 'ok'); refreshSite();
+    } catch (e) { $('siteMsg').textContent = 'Gagal: ' + e.message; showToast('Gagal menyimpan tampilan: ' + e.message, 'err'); }
+  });
+  $('btnSaveSettings').onclick = withLoading($('btnSaveSettings'), async () => {
+    try {
+      await api('/api/settings', { method:'POST', body: JSON.stringify({ botName:$('botNameInput').value, publicUrl:$('publicUrlInput').value, welcomeMessage:$('welcomeMessageInput').value }) });
+      $('settingsMsg').textContent = 'Tersimpan.'; showToast('Pengaturan tersimpan.', 'ok'); refreshSettings();
+    } catch (e) { $('settingsMsg').textContent = 'Gagal: ' + e.message; showToast('Gagal menyimpan pengaturan: ' + e.message, 'err'); }
+  });
+  /* Ganti password panel (POST /api/auth/change-password). Pakai fetch
+     mentah, bukan api(): 401 di sini artinya "password saat ini salah",
+     bukan sesi habis — jadi harus tampil sebagai pesan error form, bukan
+     redirect ke halaman login. Sukses = server mencabut SEMUA sesi dan
+     menghapus cookie, jadi arahkan ke login setelah pesan tampil. */
+  $('btnChangePassword').onclick = withLoading($('btnChangePassword'), async () => {
+    const msgEl = $('pwChangeMsg');
+    const cur = $('pwCurrent').value, nw = $('pwNew').value, cf = $('pwConfirm').value;
+    msgEl.textContent = '';
+    if (!cur || !nw || !cf) { msgEl.textContent = 'Isi password saat ini, password baru, dan konfirmasinya.'; showToast(msgEl.textContent, 'err'); return; }
+    if (nw.length < 8) { msgEl.textContent = 'Password baru minimal 8 karakter.'; showToast(msgEl.textContent, 'err'); return; }
+    if (nw !== cf) { msgEl.textContent = 'Konfirmasi password baru tidak cocok.'; showToast(msgEl.textContent, 'err'); return; }
+    if (nw === cur) { msgEl.textContent = 'Password baru harus berbeda dari password saat ini.'; showToast(msgEl.textContent, 'err'); return; }
+    try {
+      const res = await fetch('/api/auth/change-password', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ currentPassword: cur, newPassword: nw }) });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error((d && d.error) || ('HTTP ' + res.status));
+      $('pwCurrent').value = ''; $('pwNew').value = ''; $('pwConfirm').value = '';
+      msgEl.textContent = 'Password diubah. Semua sesi dicabut — silakan login ulang dengan password baru.';
+      showToast('Password diubah. Anda akan diarahkan ke halaman login.', 'ok');
+      setTimeout(() => { location.href = '/login.html'; }, 1800);
+    } catch (e) { msgEl.textContent = 'Gagal: ' + e.message; showToast('Gagal mengganti password: ' + e.message, 'err'); }
+  });
+  $('btnBroadcast').onclick = withLoading($('btnBroadcast'), async () => {
+    const numbers = $('bcNumbers').value.split(/[\n,]+/).map((s) => normPhone(s)).filter(Boolean);
+    const message = $('bcMessage').value.trim();
+    if (!numbers.length || !message) { showToast('Isi nomor tujuan dan pesan broadcast.', 'err'); return; }
+    try {
+      const r = await api('/api/whatsapp/broadcast', { method:'POST', body: JSON.stringify({ numbers, message }) });
+      const sent = (r && typeof r.sent === 'number') ? r.sent : 0;
+      const total = (r && typeof r.total === 'number') ? r.total : numbers.length;
+      const fails = ((r && r.results) || []).filter((x) => !x.ok);
+      $('bcMsg').textContent = 'Broadcast: ' + sent + '/' + total + ' terkirim.';
+      $('bcResult').innerHTML = '<div style="margin-top:8px" class="' + (fails.length ? 'err' : 'okmsg') + '">Terkirim ' + sent + ' dari ' + total + ' nomor.' + (fails.length ? '<br>Gagal: ' + fails.map((f) => esc(f.number || f.to || '?') + ' — ' + esc(f.error || 'gagal')).join('<br>') : '') + '</div>';
+      if (sent < total) showToast('Broadcast sebagian gagal: ' + sent + '/' + total + ' terkirim.', 'err');
+      else showToast('Broadcast terkirim ke ' + sent + ' nomor.', 'ok');
+    } catch (e) { $('bcMsg').textContent = e.status === 404 ? 'Broadcast belum tersedia di server.' : 'Gagal broadcast: ' + e.message; showToast($('bcMsg').textContent, 'err'); }
+  });
+  $('btnAddSch').onclick = withLoading($('btnAddSch'), async () => {
+    const to = normPhone($('schNumber').value), message = $('schMessage').value.trim(), rawTime = $('schTime').value, repeat = $('schRepeat').value;
+    if (!to || !message || !rawTime) { showToast('Isi nomor, waktu, dan pesan jadwal.', 'err'); return; }
+    // datetime-local tidak membawa zona: tambahkan +07:00 (WIB) agar server membaca waktu Jakarta.
+    let time = rawTime;
+    if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(time)) time += ':00+07:00';
+    else if (!/[+-]\d{2}:\d{2}$/.test(time)) time += '+07:00';
+    if (new Date(time).getTime() <= Date.now()) { showToast('Waktu jadwal sudah lewat — pilih waktu di masa depan (WIB).', 'err'); return; }
+    if (schList.some((s) => String(s.id) !== String(editingScheduleId || '') && (s.to || s.number) === to && s.message === message && s.time === time)) { showToast('Jadwal duplikat: nomor, pesan, dan waktu yang sama sudah ada.', 'err'); return; }
+    try { if (editingScheduleId) { await api('/api/scheduled/' + encodeURIComponent(editingScheduleId), { method:'PUT', body: JSON.stringify({ to, message, time, repeat }) }); showToast('Jadwal diubah.', 'ok'); } else { await api('/api/scheduled', { method:'POST', body: JSON.stringify({ to, message, time, repeat }) }); showToast('Jadwal tersimpan.', 'ok'); } $('schNumber').value = ''; $('schMessage').value = ''; $('schTime').value = ''; resetSchEdit(); refreshScheduled(); }
+    catch (e) { showToast(e.status === 404 ? 'Jadwal pesan belum tersedia di server.' : 'Gagal menyimpan jadwal: ' + e.message, 'err'); }
+  });
+
+  $('btnCancelSchEdit').onclick = () => { resetSchEdit(); $('schNumber').value = ''; $('schMessage').value = ''; $('schTime').value = ''; showToast('Edit jadwal dibatalkan.'); };
+  $('btnSendTest').onclick = withLoading($('btnSendTest'), async () => {
+    const to = normPhone($('testTo').value), message = $('testMsg').value.trim();
+    if (!to || !message) { showToast('Isi nomor tujuan dan pesan tes.', 'err'); return; }
+    try { await api('/api/whatsapp/send', { method:'POST', body: JSON.stringify({ to, message }) }); $('testMsgOut').textContent = 'Pesan tes terkirim.'; showToast('Pesan tes terkirim.', 'ok'); }
+    catch (e) { $('testMsgOut').textContent = e.status === 404 ? 'Kirim tes belum tersedia di server.' : 'Gagal mengirim: ' + e.message; showToast($('testMsgOut').textContent, 'err'); }
+  });
+}
+
+setupTableDelegation();
+bindActions();
+bindAi();
+applyBg();
+
+/* ---- SATU TIMER UTAMA (1 detik) — semua live dari sini, tanpa timer per section ----
+   tick % 3 == 0  -> status WhatsApp + QR (tiap 3 detik; QR dilewati bila sudah connected)
+   tick % 5 == 0  -> log (tiap 5 detik)
+   tick % 15 == 0 -> jadwal / chat / chat AI / log admin (tiap 15 detik)
+   setiap tick    -> countdown QR (tiap 1 detik) + deteksi kedaluwarsa -> auto-refresh QR
+*/
+let tick = 0;
+function tickNow(){
+  tick++;
+  updateQrCountdown();
+  if (tick % 3 === 0) { refreshStatus(); if (lastState !== 'connected') refreshQr(false); }
+  if (tick % 5 === 0) refreshLogs();
+  if (tick % 15 === 0) { refreshScheduled(); refreshChats(); refreshAiChats(); refreshAdminLog(); }
+  if (tick % 60 === 0) refreshAiHealth();
+}
+setInterval(tickNow, 1000);
+/* Routing awal: hash URL dulu (#ai, #chat, #log, ...), lalu halaman terakhir
+   yang tersimpan di localStorage - hash tidak pernah sampai ke server saat
+   redirect login (server hanya melihat path '/'), jadi localStorage-lah yang
+   menyelamatkan halaman terakhir melewati halaman login. Bila hash tidak
+   ada / tidak dikenal, showPage dipanggil TANPA fromHash supaya hash di URL
+   dinormalisasi ke halaman yang tampil (jangan biarkan URL basi). */
+const initialHashPage = pageFromHash();
+showPage(initialHashPage || pageFromStorage() || 'dashboard', initialHashPage ? { fromHash: true } : {});
+/* Muat awal */
+renderAiHealth(); // tag atas + garis + peringatan mulai dari "memeriksa…" (satu sumber kebenaran)
+refreshSite();
+refreshStatus(); refreshQr(true); refreshLogs(); refreshSettings(); refreshScheduled(); refreshChats(); refreshAiSettings(); refreshAiChats(); refreshAiHealth(); refreshAdminLog();
+</script>
+</body>
+</html>

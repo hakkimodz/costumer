@@ -1,0 +1,10 @@
+{
+  "title": "Panel Bot WhatsApp",
+  "heading": "Selamat datang di Panel Bot WhatsApp",
+  "text": "Bot WhatsApp berjalan di VPS — scan QR atau pakai kode pairing untuk login.",
+  "theme": "#25D366",
+  "bgEnabled": true,
+  "bgOpacity": 1,
+  "bgBlur": 0,
+  "bgDark": 0
+}

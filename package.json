@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.7.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4"
+  },
+  "description": "Panel Bot WhatsApp untuk InstaBox VPS",
+  "main": "server.js",
+  "name": "whatsapp-bot-panel",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "version": "1.0.0"
+}

@@ -1,0 +1,15 @@
+# /etc/systemd/system/cloudflared.service
+[Unit]
+Description=Cloudflare Tunnel
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/cloudflared tunnel --no-autoupdate run --token <CLOUDFLARE_TUNNEL_TOKEN>
+Restart=always
+RestartSec=5
+User=root
+
+[Install]
+WantedBy=multi-user.target

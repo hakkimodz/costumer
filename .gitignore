@@ -1,0 +1,29 @@
+# Rahasia & kredensial — JANGAN PERNAH masuk repo
+.env
+.env.*
+!.env.example
+
+# Sesi & data pelanggan WhatsApp — tidak bisa / tidak boleh dimigrasi via Git
+data/wa-auth/
+data/wa-auth.bak-*/
+data/sessions.json
+data/ai-memory/
+data/admin-send-log.json
+data/recent-chats.json
+data/welcomed.json
+data/ai-settings.json
+data/settings.json
+data/scheduled.json
+data/app.log
+data/*.bak
+
+# Dependensi & log
+node_modules/
+*.log
+logs/
+
+# Backup lokal & file sementara
+.bak-*
+backup-*.tar.gz
+*.tar.gz
+*.bak

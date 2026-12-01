@@ -1,0 +1,17 @@
+# File ini BUKAN gambar latar — hanya penanda pengganti.
+#
+# Gambar latar asli `public/naruto-bg.jpg` (676 KB, 2880x1800) TIDAK disertakan
+# di repo ini karena snapshot GitHub hanya menerima konten UTF-8 (file biner
+# tidak bisa diunggah lewat snapshot).
+#
+# Cara memulihkan gambar latar:
+#   1. Ambil file asli dari backup lokal server lama:
+#      /data/workspace/backup-panel-20261201.tar.gz
+#      (di dalamnya: all-in-one/public/naruto-bg.jpg)
+#   2. Salin ke folder ini dengan nama `naruto-bg.jpg`:
+#        tar -xzf backup-panel-20261201.tar.gz all-in-one/public/naruto-bg.jpg
+#        cp all-in-one/public/naruto-bg.jpg /data/workspace/all-in-one/public/
+#   3. Restart service: sudo systemctl restart all-in-one
+#
+# Bila file tidak ada, panel tetap jalan normal — hanya tanpa gambar latar.
+# Hapus file .README ini setelah naruto-bg.jpg asli disalin ke sini.

@@ -1,0 +1,19 @@
+# /etc/systemd/system/all-in-one.service
+[Unit]
+Description=WhatsApp Bot Panel
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=user
+WorkingDirectory=/data/workspace/all-in-one
+ExecStart=/usr/local/bin/node server.js
+EnvironmentFile=/data/workspace/all-in-one/.env
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

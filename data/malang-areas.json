@@ -1,0 +1,5352 @@
+{
+  "version": 2,
+  "updated": "2026-12-01",
+  "sources": [
+    "https://id.wikipedia.org/wiki/Daftar_kecamatan_dan_kelurahan_di_Kota_Malang",
+    "https://id.wikipedia.org/wiki/Daftar_kecamatan_dan_kelurahan_di_Kabupaten_Malang",
+    "https://id.wikipedia.org/wiki/Daftar_kecamatan_dan_kelurahan_di_Kota_Batu",
+    "https://id.wikipedia.org/wiki/Dau,_Malang",
+    "https://id.wikipedia.org/wiki/Pakis,_Malang",
+    "https://id.wikipedia.org/wiki/Pakisaji,_Malang",
+    "https://id.wikipedia.org/wiki/Singosari,_Malang",
+    "https://id.wikipedia.org/wiki/Lawang,_Malang",
+    "https://id.wikipedia.org/wiki/Karangploso,_Malang",
+    "https://id.wikipedia.org/wiki/Tumpang,_Malang",
+    "https://id.wikipedia.org/wiki/Bululawang,_Malang",
+    "https://id.wikipedia.org/wiki/Gondanglegi,_Malang",
+    "https://id.wikipedia.org/wiki/Turen,_Malang",
+    "https://id.wikipedia.org/wiki/Kepanjen,_Malang",
+    "https://id.wikipedia.org/wiki/Wagir,_Malang",
+    "https://id.wikipedia.org/wiki/Jabung,_Malang",
+    "https://id.wikipedia.org/wiki/Tajinan,_Malang",
+    "https://id.wikipedia.org/wiki/Wajak,_Malang",
+    "https://id.wikipedia.org/wiki/Poncokusumo,_Malang",
+    "https://id.wikipedia.org/wiki/Dampit,_Malang",
+    "https://id.wikipedia.org/wiki/Donomulyo,_Malang",
+    "https://id.wikipedia.org/wiki/Ampelgading,_Malang",
+    "https://id.wikipedia.org/wiki/Kalipare,_Malang",
+    "https://id.wikipedia.org/wiki/Bantur,_Malang",
+    "https://id.wikipedia.org/wiki/Pagak,_Malang",
+    "https://id.wikipedia.org/wiki/Pagelaran,_Malang",
+    "https://id.wikipedia.org/wiki/Pujon,_Malang",
+    "https://id.wikipedia.org/wiki/Ngantang,_Malang",
+    "https://id.wikipedia.org/wiki/Ngajum,_Malang",
+    "https://id.wikipedia.org/wiki/Gedangan,_Malang",
+    "https://id.wikipedia.org/wiki/Sumbermanjing_Wetan,_Malang",
+    "https://id.wikipedia.org/wiki/Tirtoyudo,_Malang",
+    "https://id.wikipedia.org/wiki/Kasembon,_Malang",
+    "https://id.wikipedia.org/wiki/Kromengan,_Malang",
+    "https://id.wikipedia.org/wiki/Sumberpucung,_Malang",
+    "https://id.wikipedia.org/wiki/Wonosari,_Malang",
+    "https://id.wikipedia.org/wiki/Mulyoagung,_Dau,_Malang",
+    "https://id.wikipedia.org/wiki/Landungsari,_Dau,_Malang",
+    "https://id.wikipedia.org/wiki/Ngembal,_Wajak,_Malang",
+    "https://id.wikipedia.org/wiki/Kabupaten_Malang",
+    "https://id.wikipedia.org/wiki/Kota_Malang",
+    "https://id.wikipedia.org/wiki/Kota_Batu",
+    "https://en.wikipedia.org/wiki/Batu,_Indonesia",
+    "https://id.wikipedia.org/wiki/Batu,_Batu",
+    "https://en.wikipedia.org/wiki/Malang_Regency",
+    "https://peraturan.go.id/files/PP+No.+12+Th+1993.pdf"
+  ],
+  "kota_malang": {
+    "kecamatan": [
+      {
+        "name": "Blimbing",
+        "kelurahan": [
+          "Arjosari",
+          "Balearjosari",
+          "Blimbing",
+          "Bunulrejo",
+          "Jodipan",
+          "Kesatrian",
+          "Pandanwangi",
+          "Polehan",
+          "Polowijen",
+          "Purwantoro",
+          "Purwodadi"
+        ]
+      },
+      {
+        "name": "Kedungkandang",
+        "kelurahan": [
+          "Arjowinangun",
+          "Bumiayu",
+          "Buring",
+          "Cemorokandang",
+          "Kedungkandang",
+          "Kotalama",
+          "Lesanpuro",
+          "Madyopuro",
+          "Mergosono",
+          "Sawojajar",
+          "Tlogowaru",
+          "Wonokoyo"
+        ]
+      },
+      {
+        "name": "Klojen",
+        "kelurahan": [
+          "Bareng",
+          "Gadingasri",
+          "Kasin",
+          "Kauman",
+          "Kiduldalem",
+          "Klojen",
+          "Oro-Oro Dowo",
+          "Penanggungan",
+          "Rampal Celaket",
+          "Samaan",
+          "Sukoharjo"
+        ]
+      },
+      {
+        "name": "Lowokwaru",
+        "kelurahan": [
+          "Dinoyo",
+          "Jatimulyo",
+          "Ketawanggede",
+          "Lowokwaru",
+          "Merjosari",
+          "Mojolangu",
+          "Sumbersari",
+          "Tasikmadu",
+          "Tlogomas",
+          "Tulusrejo",
+          "Tunggulwulung",
+          "Tunjungsekar"
+        ]
+      },
+      {
+        "name": "Sukun",
+        "kelurahan": [
+          "Bakalankrajan",
+          "Bandulan",
+          "Bandungrejosari",
+          "Ciptomulyo",
+          "Gadang",
+          "Karangbesuki",
+          "Kebonsari",
+          "Mulyorejo",
+          "Pisangcandi",
+          "Sukun",
+          "Tanjungrejo"
+        ]
+      }
+    ]
+  },
+  "kabupaten_malang": {
+    "kecamatan": [
+      {
+        "name": "Ampelgading",
+        "desa": [
+          {
+            "name": "Argoyuwono",
+            "type": "desa",
+            "dusun": [
+              "Argomulyo",
+              "Argosari",
+              "Argosuko (Glidik)",
+              "Kampung Sampang",
+              "Kebon Lumpang",
+              "Ndewo",
+              "Ndewo Tetelan",
+              "Wonorejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Lebakharjo",
+            "type": "desa",
+            "dusun": [
+              "Krajan 1A",
+              "Krajan 1B",
+              "Krajan 2",
+              "Lebaksari (Licin)",
+              "Sopet",
+              "Sukomaju A",
+              "Sukomaju B",
+              "Kampung Baru",
+              "Kampung Bendo",
+              "Kampung Jeruk",
+              "Kampung Krikil",
+              "Kampung Kubur",
+              "Kampung Lebak Weden",
+              "Kampung Sanan",
+              "Kampung Sengkaringan",
+              "Kampung Takir",
+              "Kampung Tengon"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Mulyoasri",
+            "type": "desa",
+            "dusun": [
+              "Mulyoasri",
+              "Bedengan",
+              "Kaliputih",
+              "Kampung Anyar",
+              "Kampung Meduran",
+              "Mulyoagung (Brandong)",
+              "Sukorejo",
+              "Sumberjo",
+              "Sumbermas",
+              "Sumbersuko"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Purwoharjo",
+            "type": "desa",
+            "dusun": [
+              "Pucungsari"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sidorenggo",
+            "type": "desa",
+            "dusun": [
+              "Anggrung",
+              "Bonpring",
+              "Jagalan",
+              "Pabrik",
+              "Putukrejo",
+              "Ramian",
+              "Sidomarto"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Simojayan",
+            "type": "desa",
+            "dusun": [
+              "Simojayan",
+              "Kalirejo",
+              "Kalimanjing",
+              "Kampung Kretek",
+              "Lemahduwur",
+              "Nggasek",
+              "Petungombo",
+              "Putukrejo",
+              "Sukodono",
+              "Sumbersari"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sonowangi",
+            "type": "desa",
+            "dusun": [
+              "Sonowangi",
+              "Kampung Tengah",
+              "Sumber Boncis"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tamanasri",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Kampung Anyar",
+              "Sumberejo",
+              "Suwidakan",
+              "Tretek Kembar"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tamansari",
+            "type": "desa",
+            "dusun": [
+              "Tamansari (Sumberdadi)",
+              "Tamanrejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tawangagung",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Sumber Sengkaring"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tirtomarto",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Bakroto",
+              "Kampung Songo",
+              "Sumberwangi",
+              "Tawangsari"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tirtomoyo",
+            "type": "desa",
+            "dusun": [
+              "Bonpat",
+              "Sumbergentong Kulon",
+              "Sumbergentong Wetan",
+              "Sumberpucung",
+              "Sumbersewu"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Wirotaman",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Sukoanyar (Sumberduren)",
+              "Sukodadi"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      },
+      {
+        "name": "Bantur",
+        "desa": [
+          {
+            "name": "Bandungrejo",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Krekel",
+              "Ndarungan",
+              "Sumberagung",
+              "Sumberbulu",
+              "Sumberejo",
+              "Sumber Kawuk",
+              "Sumber Ringgit",
+              "Sumberwungu"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Bantur",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Bantur Timur",
+              "Bledokan",
+              "Durmo",
+              "Jubel",
+              "Kebon Luminu",
+              "Tunjungsari"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Karangsari",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Gumuk Mas",
+              "Gunung Gebang"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Pringgodani",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Sengon",
+              "Sumber Bendo",
+              "Sumber Waluh"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Rejosari",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Balewarti",
+              "Jeding",
+              "Kutukan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Rejoyoso",
+            "type": "desa",
+            "dusun": [
+              "Balong",
+              "Karangsuko",
+              "Sukosari",
+              "Wotgalih"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Srigonco",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Meduran",
+              "Nggelaran",
+              "Palsongo",
+              "Sumberjambe",
+              "Sumber Kenongo",
+              "Watusigar"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sumberbening",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Banjarejo",
+              "Sumberwates"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Wonokerto",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Gampingan",
+              "Gumukmojo",
+              "Wonogiri"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Wonorejo",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Kampung Asri",
+              "Kampungrejo"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      },
+      {
+        "name": "Bululawang",
+        "desa": [
+          {
+            "name": "Bakalan",
+            "type": "desa",
+            "dusun": [
+              "Bakalan 1",
+              "Bakalan 2",
+              "Banjarsari 1",
+              "Banjarsari 2",
+              "Jamuran",
+              "Kebonjati"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Bululawang",
+            "type": "desa",
+            "dusun": [
+              "Bululawang"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Gading",
+            "type": "desa",
+            "dusun": [
+              "Gading Krajan",
+              "Gading Selatan",
+              "Gading Ledok"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kasembon",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Kanigoro",
+              "Meduran",
+              "Sukorejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kasri",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Baran",
+              "Kedok",
+              "Renteng"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Krebet",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Blambangan",
+              "Bulupayung"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Krebet Senggrong",
+            "type": "desa",
+            "dusun": [
+              "Demangjaya",
+              "Krapyakjaya",
+              "Trunajaya (Sentulan)"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kuwolu",
+            "type": "desa",
+            "dusun": [
+              "Maqbul",
+              "Tanjungsari"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Lumbangsari",
+            "type": "desa",
+            "dusun": [
+              "Sidoaji",
+              "Sidomakmur",
+              "Sidomukti"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Pringu",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Sidodadi",
+              "Sidomulyo",
+              "Sumbersari"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sempalwadak",
+            "type": "desa",
+            "dusun": [
+              "Jatimulyo",
+              "Sidomulyo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sudimoro",
+            "type": "desa",
+            "dusun": [
+              "Sudimoro Krajan",
+              "Sudimoro Selatan",
+              "Sudimoro Timur"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sukonolo",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Ganden",
+              "Pabrian",
+              "Padu"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Wandanpuro",
+            "type": "desa",
+            "dusun": [
+              "Sidodadi (Karanggatak)",
+              "Sidomukti (Sanggrahan)",
+              "Sidomulyo (Wandanpuro)",
+              "Sidorejo (Nggurit)"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      },
+      {
+        "name": "Dampit",
+        "desa": [
+          {
+            "name": "Amadanom",
+            "type": "desa",
+            "dusun": [
+              "Amadanom Selatan",
+              "Amadanom Tengah",
+              "Banjar Patoman Barat",
+              "Banjar Patoman Timur"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Baturetno",
+            "type": "desa",
+            "dusun": [
+              "Kampung Selang",
+              "Panggungrejo",
+              "Panggungsari",
+              "Sumberkotes"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Bumirejo",
+            "type": "desa",
+            "dusun": [
+              "Bumirejo (Sumbergesing)",
+              "Madurejo (Pujiombo)",
+              "Purwodadi (Genteng)",
+              "Tugusari (Sukorame)"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Jambangan",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Bendoan",
+              "Grangsil",
+              "Jegong",
+              "Lipur",
+              "Sumberpucung",
+              "Sumbersari"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Majangtengah",
+            "type": "desa",
+            "dusun": [
+              "Bonringin",
+              "Kampung Anyar",
+              "Kedawung",
+              "Kidul Kali",
+              "Lambangkuning",
+              "Lambangsari",
+              "Larangan",
+              "Warak"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Pamotan",
+            "type": "desa",
+            "dusun": [
+              "Pamotan",
+              "Bangsri",
+              "Bendolawang",
+              "Dawuhan",
+              "Jurang Batok",
+              "Kepatihan",
+              "Sumberayu",
+              "Tegal Tebu",
+              "Umbulrejo",
+              "Ubalan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Pojok",
+            "type": "desa",
+            "dusun": [
+              "Pojok",
+              "Kedawung"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Rembun",
+            "type": "desa",
+            "dusun": [
+              "Rembun",
+              "Sentong",
+              "Sentong Baran",
+              "Sentong Rekesan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Srimulyo",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Balerejo",
+              "Gledakan",
+              "Gunung Gamping",
+              "Jawar",
+              "Purwosari (Jengger)",
+              "Sukorejo",
+              "Sumberarum",
+              "Sumber Pakel",
+              "Siarah",
+              "Tempur",
+              "Tumpakrejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sukodono",
+            "type": "desa",
+            "dusun": [
+              "Bedengan",
+              "Buludoyong",
+              "Kampung Teh",
+              "Kemudinan",
+              "Petung Sigar",
+              "Pletes",
+              "Sawur",
+              "Wonorejo",
+              "Wonosari"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sumbersuko",
+            "type": "desa",
+            "dusun": [
+              "Sumbersuko",
+              "Crabaan",
+              "Gunung Guntur",
+              "Sumbersat",
+              "Sumbertangkep"
+            ],
+            "dusun_unknown": false
+          }
+        ],
+        "kelurahan": [
+          {
+            "name": "Dampit",
+            "type": "kelurahan",
+            "dusun": [
+              "Dampit Barat",
+              "Dampit Timur",
+              "Gunung Kelop",
+              "Ngelak",
+              "Polaman",
+              "Sumberkembar",
+              "Sumberkotes",
+              "Sumberwaru"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      },
+      {
+        "name": "Dau",
+        "desa": [
+          {
+            "name": "Gadingkulon",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Princi",
+              "Sempu"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kalisongo",
+            "type": "desa",
+            "dusun": [
+              "Kunci",
+              "Kuso",
+              "Kuso Tegir",
+              "Loandeng",
+              "Sumberejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Karangwidoro",
+            "type": "desa",
+            "dusun": [
+              "Karang Ampel",
+              "Karang Tengah",
+              "Ndoro"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kucur",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Godehan",
+              "Ketohan",
+              "Klampok",
+              "Klaseman",
+              "Sumber Bendo",
+              "Turi"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Landungsari",
+            "type": "desa",
+            "dusun": [
+              "Bendungan",
+              "Klandungan",
+              "Rambaan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Mulyoagung",
+            "type": "desa",
+            "dusun": [
+              "Dermo",
+              "Jetak Lor",
+              "Jetak Ngasri",
+              "Jetis",
+              "Sengkaling"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Petungsewu",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Bulurejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Selorejo",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Gumuk",
+              "Selokerto"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sumbersekar",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Banjartengah",
+              "Precet",
+              "Semanding"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tegalweru",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Jengglong",
+              "Kraguman"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      },
+      {
+        "name": "Donomulyo",
+        "desa": [
+          {
+            "name": "Banjarejo",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Nampurejo",
+              "Pasarpon",
+              "Putukrejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Donomulyo",
+            "type": "desa",
+            "dusun": [
+              "Donomulyo",
+              "Bandung",
+              "Kalipakem",
+              "Mulyosari"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kedungsalam",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Ndawung",
+              "Ngliyep",
+              "Salamrejo",
+              "Sumbersih"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Mentaraman",
+            "type": "desa",
+            "dusun": [
+              "Mentaraman",
+              "Gondangrejo",
+              "Gondangtowo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Purwodadi",
+            "type": "desa",
+            "dusun": [
+              "Purworejo Kidul",
+              "Purworejo Wetan",
+              "Sidorejo",
+              "Sumber Blimbing",
+              "Tambakrejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Purworejo",
+            "type": "desa",
+            "dusun": [
+              "Krajan Kulon",
+              "Krajan Wetan",
+              "Bon Pring",
+              "Karangrejo Utara",
+              "Karangrejo Selatan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sumberoto",
+            "type": "desa",
+            "dusun": [
+              "Sumberoto",
+              "Kalisangkrah",
+              "Ngrendeng",
+              "Panggungwaru",
+              "Sumberejo (Kalitekuk)"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tempursari",
+            "type": "desa",
+            "dusun": [
+              "Tempursari Utara",
+              "Tempursari Selatan",
+              "Gunung Gedek",
+              "Sumbergentong Utara",
+              "Sumbergentong Selatan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tlogosari",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Darungan",
+              "Tegalrejo",
+              "Tlogo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tulungrejo",
+            "type": "desa",
+            "dusun": [
+              "Tulungrejo",
+              "Sumberpucung"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      },
+      {
+        "name": "Gedangan",
+        "desa": [
+          {
+            "name": "Gajahrejo",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Ardimulyo",
+              "Bajulmati",
+              "Sumber Lele"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Gedangan",
+            "type": "desa",
+            "dusun": [
+              "Krajan Lor",
+              "Krajan Kidul",
+              "Gedangan Kulon",
+              "Gunungsari",
+              "Pecaton",
+              "Sumbergesing Kulon",
+              "Sumbergesing Wetan",
+              "Sumbernanas",
+              "Sumberperkul"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Girimulyo",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Ciptomulyo (Palkembar)",
+              "Pagutan",
+              "Sumber Pucung"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Segaran",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Putat",
+              "Sumberbanteng",
+              "Sumberjabon",
+              "Sumberkotes Kulon",
+              "Sumberkotes Wetan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sidodadi",
+            "type": "desa",
+            "dusun": [
+              "Kedungrampal",
+              "Sumberduren",
+              "Tumpak Dawung",
+              "Umbulrejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sindurejo",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Banjarsari",
+              "Pundensari",
+              "Sumberpelus",
+              "Sumberwinong"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sumberejo",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Dokosari",
+              "Mulyosari",
+              "Sumbersari",
+              "Sumberwangi",
+              "Tlekung"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tumpakrejo",
+            "type": "desa",
+            "dusun": [
+              "Gombangan",
+              "Pohkecik",
+              "Sukorejo",
+              "Sumberarum"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      },
+      {
+        "name": "Gondanglegi",
+        "desa": [
+          {
+            "name": "Bulupitu",
+            "type": "desa",
+            "dusun": [
+              "Bulupitu"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Ganjaran",
+            "type": "desa",
+            "dusun": [
+              "Ganjaran"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Gondanglegi Kulon",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Penjalinan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Gondanglegi Wetan",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Karangasem",
+              "Kendayaan",
+              "Wates"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Ketawang",
+            "type": "desa",
+            "dusun": [
+              "Ketawang"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Panggungrejo",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Boro"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Putat Kidul",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Pancir"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Putat Lor",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Baran"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Putukrejo",
+            "type": "desa",
+            "dusun": [
+              "Putuk Utara",
+              "Putuk Selatan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sepanjang",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Kasin",
+              "Sonokembang (Pidek)"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sukorejo",
+            "type": "desa",
+            "dusun": [
+              "Dieng",
+              "Jengglong",
+              "Mbedali"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sukosari",
+            "type": "desa",
+            "dusun": [
+              "Sukosari",
+              "Dawuhan / Mbureng"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sumberjaya",
+            "type": "desa",
+            "dusun": [
+              "Alas Cilik",
+              "Bureng"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Urek-Urek",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Baran"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      },
+      {
+        "name": "Jabung",
+        "desa": [
+          {
+            "name": "Argosari",
+            "type": "desa",
+            "dusun": [
+              "Bendrong",
+              "Gentong",
+              "Pateguhan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Gadingkembar",
+            "type": "desa",
+            "dusun": [
+              "Gading",
+              "Gasek Kulon",
+              "Gasek Wetan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Gunung Jati",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Jatiarjo (Rekesan)"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Jabung",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Boro Jabung",
+              "Boro Oyot",
+              "Gunung Kunci",
+              "Mindi",
+              "Umpak"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kemantren",
+            "type": "desa",
+            "dusun": [
+              "Alas Kulak",
+              "Boro Mantren",
+              "Kuto Bedah",
+              "Putukrejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kemiri",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Gondang",
+              "Karanglo",
+              "Krisik",
+              "Lemahbang",
+              "Magersari",
+              "Tengo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kenongo",
+            "type": "desa",
+            "dusun": [
+              "Kenongo",
+              "Precet"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Ngadirejo",
+            "type": "desa",
+            "dusun": [
+              "Bendolawang",
+              "Kampung Anyar"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Pandansari Lor",
+            "type": "desa",
+            "dusun": [
+              "Begawan",
+              "Kedawung",
+              "Mbayang",
+              "Tegir"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sidomulyo",
+            "type": "desa",
+            "dusun": [
+              "Bali",
+              "Bareng",
+              "Jilu",
+              "Mangunrejo",
+              "Sumber Kreco",
+              "Tebelo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sidorejo",
+            "type": "desa",
+            "dusun": [
+              "Dumpul",
+              "Glongsor",
+              "Konang",
+              "Melo'an"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Slamparejo",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Busu"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sukolilo",
+            "type": "desa",
+            "dusun": [
+              "Bendo",
+              "Baran Bendo",
+              "Gandon Barat",
+              "Gandon Timur",
+              "Gedangan",
+              "Kampung Anyar"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sukopuro",
+            "type": "desa",
+            "dusun": [
+              "Loring",
+              "Karangrejo (Kodok)",
+              "Kepuh (Bayung)",
+              "Pandanrejo (Cincing)",
+              "Sumberpitu"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Taji",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Umbutlegi"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      },
+      {
+        "name": "Kalipare",
+        "desa": [
+          {
+            "name": "Arjosari",
+            "type": "desa",
+            "dusun": [
+              "Babatan (Sidodadi)",
+              "Gabos",
+              "Kedungwaru I",
+              "Kedungwaru II",
+              "Mentaraman",
+              "Sumbertimo",
+              "Tumpakmiri"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Arjowilangun",
+            "type": "desa",
+            "dusun": [
+              "Barisan",
+              "Bengkok",
+              "Bonsari",
+              "Dung Gampar",
+              "Duren",
+              "Lodalem",
+              "Lotekol",
+              "Panggang Lele"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kaliasri",
+            "type": "desa",
+            "dusun": [
+              "Kaliombo",
+              "Kalitelo",
+              "Umbuldawe",
+              "Umbulsari"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kalipare",
+            "type": "desa",
+            "dusun": [
+              "Kaliasem",
+              "Kampung Ledok",
+              "Kauman",
+              "Krajan",
+              "Ngembul",
+              "Pitrang",
+              "Pohjejer",
+              "Sumber Klampok",
+              "Sumber Kombang",
+              "Sumber Maron"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kalirejo",
+            "type": "desa",
+            "dusun": [
+              "Darungan",
+              "Kidul Gunung",
+              "Singkil"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Putukrejo",
+            "type": "desa",
+            "dusun": [
+              "Alas Tledek",
+              "Krajan 1",
+              "Krajan 2",
+              "Krajan 3"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sukowilangun",
+            "type": "desa",
+            "dusun": [
+              "Kampung Baru",
+              "Kopral",
+              "Sukorejo (Rekesan)",
+              "Tawang"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sumberpetung",
+            "type": "desa",
+            "dusun": [
+              "Banduarjo",
+              "Cungkal",
+              "Pondok Kobong"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tumpakrejo",
+            "type": "desa",
+            "dusun": [
+              "Bulurejo",
+              "Krajan 1",
+              "Krajan 2",
+              "Sumbersari"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      },
+      {
+        "name": "Karangploso",
+        "desa": [
+          {
+            "name": "Ampeldento",
+            "type": "desa",
+            "dusun": [
+              "Bunder",
+              "Jumput",
+              "Kasin",
+              "Kasin Putuk"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Bocek",
+            "type": "desa",
+            "dusun": [
+              "Bocek / Krajan",
+              "Jambon",
+              "Karanglo",
+              "Manggisari",
+              "Maris",
+              "Supiturang"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Donowarih",
+            "type": "desa",
+            "dusun": [
+              "Borogragal",
+              "Boro Tretes",
+              "Jarakan",
+              "Karangan",
+              "Karangjuwet",
+              "Sumberwangi"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Girimoyo",
+            "type": "desa",
+            "dusun": [
+              "Genengan",
+              "Karangploso",
+              "Ngambon"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kepuharjo",
+            "type": "desa",
+            "dusun": [
+              "Karangploso Wetan",
+              "Kepuh Selatan",
+              "Kepuh Utara",
+              "Tlasih",
+              "Turi",
+              "Wringin Anom (Langgat)"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Ngenep",
+            "type": "desa",
+            "dusun": [
+              "Ngenep",
+              "Baba'an",
+              "Bontoro",
+              "Curah Kembang",
+              "Genitri",
+              "Kubung",
+              "Lowoksari",
+              "Mojosari (Glogor)",
+              "Pentungan",
+              "Tumpangrejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Ngijo",
+            "type": "desa",
+            "dusun": [
+              "Ngijo",
+              "Kagrengan",
+              "Kedawung",
+              "Kendalsari",
+              "Leses",
+              "Ngepeh",
+              "Perum GPA (Griya Permata Alam)",
+              "Takeran"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tawangargo",
+            "type": "desa",
+            "dusun": [
+              "Boro Gondang",
+              "Boro Sumbersari",
+              "Kalimalang",
+              "Lasah",
+              "Leban",
+              "Ngudi",
+              "Suwaluhan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tegalgondo",
+            "type": "desa",
+            "dusun": [
+              "Babatan",
+              "Dawuhan",
+              "Gondang",
+              "Ketangi",
+              "Wunutsari"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      },
+      {
+        "name": "Kasembon",
+        "desa": [
+          {
+            "name": "Bayem",
+            "type": "desa",
+            "dusun": [
+              "Bayem",
+              "Banturejo",
+              "Bulung",
+              "Giling",
+              "Rukem"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kasembon",
+            "type": "desa",
+            "dusun": [
+              "Kasembon",
+              "Bejirejo",
+              "Gajahrejo",
+              "Kepuharjo",
+              "Sanggrahan Kidul",
+              "Sanggrahan Lor",
+              "Sepudak"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Pait",
+            "type": "desa",
+            "dusun": [
+              "Bara'an",
+              "Bonjagung",
+              "Bulak Pandan",
+              "Pait Lor",
+              "Slatri",
+              "Tangkil",
+              "Tenggongan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Pondokagung",
+            "type": "desa",
+            "dusun": [
+              "Bocok",
+              "Druju",
+              "Gobed",
+              "Kampung Baru",
+              "Lemurung",
+              "Mendalan",
+              "Pondok",
+              "Rekesan",
+              "Sambirejo",
+              "Sukorejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sukosari",
+            "type": "desa",
+            "dusun": [
+              "Besuk",
+              "Kajang",
+              "Mangir",
+              "Pulosari",
+              "Sumberjo",
+              "Sumbersuko"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Wonoagung",
+            "type": "desa",
+            "dusun": [
+              "Dodol",
+              "Jabon Garut",
+              "Sempu Kidul",
+              "Sempu Lor",
+              "Sepukul",
+              "Tempuran",
+              "Temurejo",
+              "Toyomerto",
+              "Wonorejo",
+              "Wungurejo"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      },
+      {
+        "name": "Kepanjen",
+        "desa": [
+          {
+            "name": "Curungrejo",
+            "type": "desa",
+            "dusun": [
+              "Boro Selatan",
+              "Boro Utara",
+              "Curung Barat",
+              "Semanding"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Dilem",
+            "type": "desa",
+            "dusun": [
+              "Ngantru",
+              "Lemah Duwur"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Jatirejoyoso",
+            "type": "desa",
+            "dusun": [
+              "Balong",
+              "Dawuhan",
+              "Mergosingo",
+              "Tamanayu",
+              "Wonoayu"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Jenggolo",
+            "type": "desa",
+            "dusun": [
+              "Jenggolo",
+              "Sumedang"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kedungpedaringan",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Ngadiluwih"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kemiri",
+            "type": "desa",
+            "dusun": [
+              "Bumiayu",
+              "Keras",
+              "Tempur"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Mangunrejo",
+            "type": "desa",
+            "dusun": [
+              "Mangir",
+              "Mlaten",
+              "Sanggrahan",
+              "Santren"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Mojosari",
+            "type": "desa",
+            "dusun": [
+              "Mojosari",
+              "Gambiran",
+              "Pepen",
+              "Lowok Pepen"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Ngadilangkung",
+            "type": "desa",
+            "dusun": [
+              "Ngadilangkung",
+              "Ketawang"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Panggungrejo",
+            "type": "desa",
+            "dusun": [
+              "Panggung",
+              "Tegaron",
+              "Tulaan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sengguruh",
+            "type": "desa",
+            "dusun": [
+              "Sengguruh"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sukoraharjo",
+            "type": "desa",
+            "dusun": [
+              "Blobo",
+              "Ketapang",
+              "Legok",
+              "Sembujo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Talangagung",
+            "type": "desa",
+            "dusun": [
+              "Anggrungan",
+              "Gowok",
+              "Kasin",
+              "Rekesan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tegalsari",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Ngempit"
+            ],
+            "dusun_unknown": false
+          }
+        ],
+        "kelurahan": [
+          {
+            "name": "Ardirejo",
+            "type": "kelurahan",
+            "dusun": [
+              "Bangsri",
+              "Klenjeran"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Cepokomulyo",
+            "type": "kelurahan",
+            "dusun": [
+              "Cokoliyo",
+              "Sukun Pasundan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kepanjen",
+            "type": "kelurahan",
+            "dusun": [
+              "Banurejo",
+              "Kampung Baru",
+              "Kauman",
+              "Mentaraman",
+              "Sukun"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Penarukan",
+            "type": "kelurahan",
+            "dusun": [
+              "Kauman",
+              "Ketanen",
+              "Mentaraman"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      },
+      {
+        "name": "Kromengan",
+        "desa": [
+          {
+            "name": "Jambuwer",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Bulupogog",
+              "Cakru'an Klopo Kuning",
+              "Etan Kali",
+              "Glagaharum",
+              "Putukmiri",
+              "Rekesan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Jatikerto",
+            "type": "desa",
+            "dusun": [
+              "Bedali",
+              "Cupak"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Karangrejo",
+            "type": "desa",
+            "dusun": [
+              "Blado",
+              "Dawung",
+              "Jatirejo",
+              "Krantil",
+              "Tumpangrejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kromengan",
+            "type": "desa",
+            "dusun": [
+              "Balokan",
+              "Bulurejo",
+              "Gejet",
+              "Karanganom",
+              "Kater",
+              "Krajan",
+              "Ringinanom"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Ngadirejo",
+            "type": "desa",
+            "dusun": [
+              "Cendol Barat",
+              "Cendol Timur",
+              "Dadapan",
+              "Karangtengah",
+              "Krajan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Peniwen",
+            "type": "desa",
+            "dusun": [
+              "Kalongan",
+              "Kampung Tengah",
+              "Kertorejo",
+              "Purwosari",
+              "Putukrejo",
+              "Ringinpitu",
+              "Sidokerto",
+              "Sumbersari"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Slorok",
+            "type": "desa",
+            "dusun": [
+              "Slorok"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      },
+      {
+        "name": "Lawang",
+        "desa": [
+          {
+            "name": "Bedali",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Meling",
+              "Polaman",
+              "Sengkrakan",
+              "Setran"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Ketindan",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Tegalrejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Mulyoarjo",
+            "type": "desa",
+            "dusun": [
+              "Ampelgading",
+              "Pakutukan",
+              "Paras",
+              "Watugel"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sidodadi",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Boro",
+              "Gedangan",
+              "Kalianyar",
+              "Klosot",
+              "Ngandeng",
+              "Pilang"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sidoluhur",
+            "type": "desa",
+            "dusun": [
+              "Krajan I",
+              "Krajan II",
+              "Blendongan",
+              "Gedang Cici",
+              "Gunung Tumpuk",
+              "Sumberejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Srigading",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Gading",
+              "Jeruk",
+              "Mendek"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sumberngepoh",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Barek",
+              "Gapuk"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sumberporong",
+            "type": "desa",
+            "dusun": [
+              "Krajan Timur",
+              "Krajan Utara",
+              "Krajan Selatan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Turirejo",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Krajan Timur",
+              "Bambangan",
+              "Kalibiru",
+              "Simping",
+              "Tawangsari",
+              "Turi"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Wonorejo",
+            "type": "desa",
+            "dusun": [
+              "Krajan Barat",
+              "Krajan Tengah",
+              "Krajan Timur",
+              "Gebuk Utara",
+              "Sentong",
+              "Tlogorejo"
+            ],
+            "dusun_unknown": false
+          }
+        ],
+        "kelurahan": [
+          {
+            "name": "Kalirejo",
+            "type": "kelurahan",
+            "dusun": [],
+            "dusun_unknown": true
+          },
+          {
+            "name": "Lawang",
+            "type": "kelurahan",
+            "dusun": [],
+            "dusun_unknown": true
+          }
+        ]
+      },
+      {
+        "name": "Ngajum",
+        "desa": [
+          {
+            "name": "Babadan",
+            "type": "desa",
+            "dusun": [
+              "Babadan",
+              "Banaran",
+              "Kapurono",
+              "Maduarjo",
+              "Petungroto",
+              "Sumberkunci",
+              "Watu Tumpeng"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Balesari",
+            "type": "desa",
+            "dusun": [
+              "Balesari",
+              "Damprit",
+              "Gendogo",
+              "Jambuwer",
+              "Kampung Baru",
+              "Magersari",
+              "Nanasan",
+              "Ngramen",
+              "Segelan",
+              "Sumber Kuwung",
+              "Umbulrejo",
+              "Ubalan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Banjarsari",
+            "type": "desa",
+            "dusun": [
+              "Krajan / Mboto",
+              "Kedawung",
+              "Plosokandang"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kesamben",
+            "type": "desa",
+            "dusun": [
+              "Kesamben",
+              "Talun"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kranggan",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Kemuning",
+              "Lowok Beji",
+              "Putukrejo",
+              "Rekesan",
+              "Sukorejo (Ndelik)",
+              "Sumberbeji"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Maguan",
+            "type": "desa",
+            "dusun": [
+              "Maguan",
+              "Ubalan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Ngajum",
+            "type": "desa",
+            "dusun": [
+              "Ngajum Krajan",
+              "Darungan",
+              "Jatisari (Garum)",
+              "Lowok Gempol",
+              "Sembon Bentis",
+              "Sembon Lor (Sembon Durenan)",
+              "Sembon Sumberejo",
+              "Sembon Kulon",
+              "Sembon Wetan",
+              "Sembon Rekesan",
+              "Sendang",
+              "Sendangsari",
+              "Talunsono"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Ngasem",
+            "type": "desa",
+            "dusun": [
+              "Ngasem Krajan",
+              "Baba'an",
+              "Karanganyar",
+              "Pabrikan",
+              "Sanan",
+              "Tawangsari"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Palaan",
+            "type": "desa",
+            "dusun": [
+              "Palaan",
+              "Sukoyuwono / Nggowok"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      },
+      {
+        "name": "Ngantang",
+        "desa": [
+          {
+            "name": "Banjarejo",
+            "type": "desa",
+            "dusun": [
+              "Babeh",
+              "Laju",
+              "Mlagi",
+              "Selobrojo",
+              "Turus"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Banturejo",
+            "type": "desa",
+            "dusun": [
+              "Banu",
+              "Ngramban",
+              "Sromo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Jombok",
+            "type": "desa",
+            "dusun": [
+              "Jombok Krajan",
+              "Bulurejo",
+              "Kasin",
+              "Kedawung",
+              "Ngembul",
+              "Songkorejo (Nglowo)"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kaumrejo",
+            "type": "desa",
+            "dusun": [
+              "Gading",
+              "Kauman",
+              "Prabon I",
+              "Prabon II",
+              "Selokurung (Sondel)"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Mulyorejo",
+            "type": "desa",
+            "dusun": [
+              "Banjartengah",
+              "Kambal",
+              "Kaweden",
+              "Maron",
+              "Mlagi",
+              "Sidorejo",
+              "Sukoanyar"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Ngantru",
+            "type": "desa",
+            "dusun": [
+              "Bayanan I",
+              "Bayanan II",
+              "Kenteng I",
+              "Kenteng II",
+              "Tepus"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Pagersari",
+            "type": "desa",
+            "dusun": [
+              "Claket",
+              "Gombong",
+              "Krajan",
+              "Sumbersari"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Pandansari",
+            "type": "desa",
+            "dusun": [
+              "Bales",
+              "Klangon",
+              "Munjung",
+              "Plumbang",
+              "Sambirejo (Kutut)",
+              "Sedawun",
+              "Wonorejo (Pait)"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Purworejo",
+            "type": "desa",
+            "dusun": [
+              "Binangsri",
+              "Jeruk",
+              "Pakan",
+              "Remeng",
+              "Tokol"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sidodadi",
+            "type": "desa",
+            "dusun": [
+              "Bulak Sekar",
+              "Pakel",
+              "Salam",
+              "Sekar",
+              "Sidomulyo (Sukorejo)",
+              "Simo",
+              "Sumantoro"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sumberagung",
+            "type": "desa",
+            "dusun": [
+              "Bendorejo",
+              "Dermosari",
+              "Kebonsari",
+              "Rejosari",
+              "Sumbergadung",
+              "Sumbermulyo (Ngadirejo)"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tulungrejo",
+            "type": "desa",
+            "dusun": [
+              "Gagar",
+              "Ganten",
+              "Jabon",
+              "Sayang"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Waturejo",
+            "type": "desa",
+            "dusun": [
+              "Cakur",
+              "Sumbergondo",
+              "Watu Lor",
+              "Watu Kidul"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      },
+      {
+        "name": "Pagak",
+        "desa": [
+          {
+            "name": "Gampingan",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Bumirejo",
+              "Dempok"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Pagak",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Banyuurip",
+              "Sumbernongko",
+              "Sumberpetung",
+              "Tempur"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Pandanrejo",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Sumbersuruh"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sempol",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Banduroto",
+              "Boroan",
+              "Crabaan",
+              "Kampung Baru",
+              "Karang Jambe",
+              "Kebon Klopo",
+              "Sono Indah",
+              "Tetelan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sumberejo",
+            "type": "desa",
+            "dusun": [
+              "Bandarangin",
+              "Bekur",
+              "Bendo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sumberkerto",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Kaligading",
+              "Sumberwader"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sumbermanjing Kulon",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Kalicilik",
+              "Kampung Tengah",
+              "Kulon Kali"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tlogorejo",
+            "type": "desa",
+            "dusun": [
+              "Dadapan",
+              "Druju",
+              "Judeg"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      },
+      {
+        "name": "Pagelaran",
+        "desa": [
+          {
+            "name": "Balearjo",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Cego",
+              "Sumberbutuh"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Banjarejo",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Sukoarum"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Brongkal",
+            "type": "desa",
+            "dusun": [
+              "Sidomakmur",
+              "Sidomulyo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Clumprit",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Sidorukun (Pendem)"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kademangan",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Bendilwuni",
+              "Gunung Pandak"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kanigoro",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Jambegede",
+              "Ngipik"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Karangsuko",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Adiluwih"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Pagelaran",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Mentaraman",
+              "Sipring",
+              "Sumbergempol"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sidorejo",
+            "type": "desa",
+            "dusun": [
+              "Ardirejo",
+              "Sidoayu"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Suwaru",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Recobanteng"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      },
+      {
+        "name": "Pakis",
+        "desa": [
+          {
+            "name": "Ampeldento",
+            "type": "desa",
+            "dusun": [
+              "Curah Ampel",
+              "Dami",
+              "Nusantoro (Sentoro)"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Asrikaton",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Bamban",
+              "Boro Bamban",
+              "Boro Sekaran",
+              "Bunut Kidul",
+              "Meduran",
+              "Urek-urek"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Banjarejo",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Ngamprong"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Bunutwetan",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Boro Bunut",
+              "Boro Syawal"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kedungrejo",
+            "type": "desa",
+            "dusun": [
+              "Gedangsewu",
+              "Genitri",
+              "Baran Genitri",
+              "Kedungboto"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Mangliawan",
+            "type": "desa",
+            "dusun": [
+              "Jabon",
+              "Kedoya (Nduyo)",
+              "Lowoksuruh",
+              "Mendit (Wendit)"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Pakisjajar",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Robyong",
+              "Trajeng"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Pakiskembar",
+            "type": "desa",
+            "dusun": [
+              "Krajan Barat",
+              "Krajan Timur",
+              "Jambon",
+              "Ngedem",
+              "Tegal Pasangan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Pucangsongo",
+            "type": "desa",
+            "dusun": [
+              "Krajan 1",
+              "Krajan 2",
+              "Karangnongko",
+              "Kletak"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Saptorenggo",
+            "type": "desa",
+            "dusun": [
+              "Bugis Krajan",
+              "Boro Bugis",
+              "Boro Jambangan",
+              "Bulurejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sekarpuro",
+            "type": "desa",
+            "dusun": [
+              "Gempol",
+              "Ngadipuro Lor",
+              "Penjara'an",
+              "Sawojajar II A",
+              "Sawojajar II B",
+              "Sekaran",
+              "Wiyagan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sukoanyar",
+            "type": "desa",
+            "dusun": [
+              "Baran",
+              "Cokro",
+              "Plalar"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sumberkradenan",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Bonangan",
+              "Jebuk",
+              "Premban"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sumberpasir",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Botoputih",
+              "Gagak Asinan",
+              "Kedung Payung",
+              "Ngrangin"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tirtomoyo",
+            "type": "desa",
+            "dusun": [
+              "Genitri",
+              "Gentong",
+              "Kanigoro",
+              "Pulesari",
+              "Terongdowo"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      },
+      {
+        "name": "Pakisaji",
+        "desa": [
+          {
+            "name": "Genengan",
+            "type": "desa",
+            "dusun": [
+              "Genengan Krajan",
+              "Binangun",
+              "Bunder"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Glanggang",
+            "type": "desa",
+            "dusun": [
+              "Glanggang",
+              "Darungan",
+              "Karang Tengah",
+              "Margahayu"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Jatisari",
+            "type": "desa",
+            "dusun": [
+              "Jatisari",
+              "Pendem",
+              "Tambaksari"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Karangduren",
+            "type": "desa",
+            "dusun": [
+              "Karangduren",
+              "Golek",
+              "Pidek",
+              "Sentong",
+              "Sidomulyo (Entak-entak)"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Karangpandan",
+            "type": "desa",
+            "dusun": [
+              "Karangpandan",
+              "Bendo",
+              "Kedungmonggo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kebonagung",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Karangsono",
+              "Sememek",
+              "Sonosari",
+              "Sono Tengah"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kendalpayak",
+            "type": "desa",
+            "dusun": [
+              "Kendalpayak",
+              "Cerme",
+              "Segaran",
+              "Watudakon"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Pakisaji",
+            "type": "desa",
+            "dusun": [
+              "Pakisaji Lor",
+              "Pakisaji Kidul"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Permanu",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Blau",
+              "Lowok",
+              "Tunggul"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sutojayan",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Sumberharjo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Wadung",
+            "type": "desa",
+            "dusun": [
+              "Wadung",
+              "Kasikon",
+              "Putukrejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Wonokerso",
+            "type": "desa",
+            "dusun": [
+              "Wonokerso",
+              "Ngebyongan",
+              "Segenggeng"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      },
+      {
+        "name": "Poncokusumo",
+        "desa": [
+          {
+            "name": "Argosuko",
+            "type": "desa",
+            "dusun": [
+              "Keden",
+              "Wangkal Lor",
+              "Wangkal Kidul"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Belung",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Buntaran"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Dawuhan",
+            "type": "desa",
+            "dusun": [
+              "Dawuhan",
+              "Dompyong",
+              "Duren",
+              "Lesti",
+              "Ngandeng"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Gubukklakah",
+            "type": "desa",
+            "dusun": [
+              "Gubukklakah"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Jambesari",
+            "type": "desa",
+            "dusun": [
+              "Pabrikan",
+              "Sumberjambe",
+              "Sumbersari"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Karanganyar",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Karanganyar Kidul",
+              "Gadungan",
+              "Lor Kali",
+              "Pancuran"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Karangnongko",
+            "type": "desa",
+            "dusun": [
+              "Baran",
+              "Karanganyar Lor",
+              "Nongkosewu",
+              "Paras",
+              "Tenggeran"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Ngadas",
+            "type": "desa",
+            "dusun": [
+              "Ngadas",
+              "Jarak Ijo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Ngadireso",
+            "type": "desa",
+            "dusun": [
+              "Ngadireso",
+              "Kampung Baru",
+              "Ledoksari",
+              "Putuk"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Ngebruk",
+            "type": "desa",
+            "dusun": [
+              "Ngebruk"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Pajaran",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Ketitang",
+              "Tondoasri"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Pandansari",
+            "type": "desa",
+            "dusun": [
+              "Pandansari",
+              "Sukosari",
+              "Wonosari"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Poncokusumo",
+            "type": "desa",
+            "dusun": [
+              "Poncokusumo",
+              "Drigu"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sumberejo",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Aran-aran",
+              "Jajang",
+              "Sumberdewo",
+              "Wonokerto"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Wonomulyo",
+            "type": "desa",
+            "dusun": [
+              "Robyong",
+              "Wates"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Wonorejo",
+            "type": "desa",
+            "dusun": [
+              "Wonorejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Wringinanom",
+            "type": "desa",
+            "dusun": [
+              "Besuki",
+              "Kunci",
+              "Simpar"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      },
+      {
+        "name": "Pujon",
+        "desa": [
+          {
+            "name": "Bendosari",
+            "type": "desa",
+            "dusun": [
+              "Cukal",
+              "Dadapan Kulon",
+              "Dadapan Wetan",
+              "Ngeprih",
+              "Tretes"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Madiredo",
+            "type": "desa",
+            "dusun": [
+              "Bengkaras",
+              "Delik",
+              "Lebo",
+              "Meduran",
+              "Sidodadi",
+              "Sobo",
+              "Sumbermulyo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Ngabab",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Lemburejo",
+              "Torongrejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Ngroto",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Lebaksari",
+              "Maron"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Pandesari",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Gesingan",
+              "Jurangrejo",
+              "Maron Sebaluh",
+              "Sebaluh"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Pujon Kidul",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Maron",
+              "Tulungrejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Pujon Lor",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Gesingan",
+              "Maron"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sukomulyo",
+            "type": "desa",
+            "dusun": [
+              "Bakir",
+              "Biyan",
+              "Gumul",
+              "Kedungrejo",
+              "Talasan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tawangsari",
+            "type": "desa",
+            "dusun": [
+              "Bunder",
+              "Gerih",
+              "Manting",
+              "Ngebrong"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Wiyurejo",
+            "type": "desa",
+            "dusun": [
+              "Wiyurejo",
+              "Bagean",
+              "Borah",
+              "Kalangan"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      },
+      {
+        "name": "Singosari",
+        "desa": [
+          {
+            "name": "Ardimulyo",
+            "type": "desa",
+            "dusun": [
+              "Karangjati",
+              "Randugembolo",
+              "Sempol",
+              "Songsong"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Banjararum",
+            "type": "desa",
+            "dusun": [
+              "Boropanggung",
+              "Karanglo",
+              "Mondoroko",
+              "Segaran",
+              "Tanjung"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Baturetno",
+            "type": "desa",
+            "dusun": [
+              "Benel",
+              "Lowokjati",
+              "Nampes",
+              "Pakel"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Dengkol",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Borokandang",
+              "Leses",
+              "Lowok",
+              "Plosokerep",
+              "Sumbersari",
+              "Tomporejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Gunungrejo",
+            "type": "desa",
+            "dusun": [
+              "Biru",
+              "Biru Kauman",
+              "Biru Mluwo",
+              "Kreweh",
+              "Kreweh Belongan",
+              "Kreweh Meduran"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Klampok",
+            "type": "desa",
+            "dusun": [
+              "Klampok / Krajan",
+              "Kebonjati",
+              "Prodo",
+              "Sumbul"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Lang-Lang",
+            "type": "desa",
+            "dusun": [
+              "Langlang I",
+              "Langlang II",
+              "Langlang III",
+              "Langlang IV"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Purwoasri",
+            "type": "desa",
+            "dusun": [
+              "Gebyak",
+              "Gentengan",
+              "Gentong",
+              "Kembang",
+              "Magersari",
+              "Morotanjek",
+              "Pasrepan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Randuagung",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Gedangsewu",
+              "Gondang",
+              "Karang Kunci",
+              "Randutelu"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tamanharjo",
+            "type": "desa",
+            "dusun": [
+              "Damean",
+              "Gondorejo Krajan",
+              "Gondorejo Ledok",
+              "Kebonagung"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Toyomarto",
+            "type": "desa",
+            "dusun": [
+              "Bodean Krajan",
+              "Bodean Putuk",
+              "Glatik",
+              "Kampung Baru",
+              "Ngujung",
+              "Petung Wulung",
+              "Sumberawan",
+              "Wonosari"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tunjungtirto",
+            "type": "desa",
+            "dusun": [
+              "Bodosari",
+              "Bunder",
+              "Bunut",
+              "Gembrung",
+              "Jajar",
+              "Juwet",
+              "Losawi",
+              "Plambesan",
+              "Purworejo (Balong)",
+              "Semarak"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Watugede",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Boro",
+              "Sanan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Wonorejo",
+            "type": "desa",
+            "dusun": [
+              "Banyol",
+              "Blandit Barat",
+              "Blandit Timur",
+              "Boro Disek",
+              "Pusung"
+            ],
+            "dusun_unknown": false
+          }
+        ],
+        "kelurahan": [
+          {
+            "name": "Candirenggo",
+            "type": "kelurahan",
+            "dusun": [],
+            "dusun_unknown": true
+          },
+          {
+            "name": "Losari",
+            "type": "kelurahan",
+            "dusun": [],
+            "dusun_unknown": true
+          },
+          {
+            "name": "Pagentan",
+            "type": "kelurahan",
+            "dusun": [],
+            "dusun_unknown": true
+          }
+        ]
+      },
+      {
+        "name": "Sumbermanjing Wetan",
+        "desa": [
+          {
+            "name": "Argotirto",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Karet Kurung",
+              "Penguluran",
+              "Sumber Bende",
+              "Tempur",
+              "Wonorejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Druju",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Ngembul",
+              "Sumbernanas",
+              "Wonorejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Harjokuncaran",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Majapurna (Transad)",
+              "Mulyosari",
+              "Sumberasin",
+              "Sumberpalung"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kedungbanteng",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Kedungbanteng Bawah",
+              "Bendosawit",
+              "Gregel",
+              "Gunung Gadung",
+              "Gunung Petik",
+              "Kampung Dam",
+              "Kedungmas",
+              "Klakah",
+              "Pondok Bote",
+              "Pondok Klabang",
+              "Ringin",
+              "Templek",
+              "Tempuran",
+              "Tumpak Rempelas"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Klepu",
+            "type": "desa",
+            "dusun": [
+              "Klepu",
+              "Prangas",
+              "Sumbergentong"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Ringinkembar",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Argosari (Pager Gunung)",
+              "Jamberejo (Jambedawe)",
+              "Jambesari",
+              "Kampung Baru",
+              "Pancursari",
+              "Sumberjo (Sumbermas)",
+              "Talangsari"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Ringinsari",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Mbambang",
+              "Semampir",
+              "Sentongan",
+              "Sidodadi",
+              "Sidomukti"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sekarbanyu",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Balisuko",
+              "Tamanasri"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sidoasri",
+            "type": "desa",
+            "dusun": [
+              "Tambakasri Kulon",
+              "Tambakasri Wetan",
+              "Gopet",
+              "Gunung Ireng",
+              "Sobrah"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sitiarjo",
+            "type": "desa",
+            "dusun": [
+              "Krajan Kulon",
+              "Krajan Tengah",
+              "Krajan Wetan",
+              "Gunung Tumo",
+              "Kemudinan",
+              "Kulon Gunung",
+              "Palung",
+              "Pegat",
+              "Pulungrejo",
+              "Rowotrate",
+              "Sumberembag",
+              "Sumbergayam",
+              "Tadah Batok",
+              "Tumpak Nangklik",
+              "Tumpakrejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sumberagung",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Darungan",
+              "Gunung Sudo",
+              "Kampung Manggis",
+              "Tanjung"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sumbermanjing Wetan",
+            "type": "desa",
+            "dusun": [
+              "Krajan / Pletes",
+              "Tlogosari"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tambakasri",
+            "type": "desa",
+            "dusun": [
+              "Kali Bang",
+              "Sidomakmur",
+              "Sidomulyo",
+              "Sidorejo (Glondong)",
+              "Sumberkembang",
+              "Sumbersekar"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tambakrejo",
+            "type": "desa",
+            "dusun": [
+              "Jeding",
+              "Kampung Baru",
+              "Kampung Raas",
+              "Sendangbiru",
+              "Tamban"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tegalrejo",
+            "type": "desa",
+            "dusun": [
+              "Tegalrejo",
+              "Bokorsari",
+              "Bumiasri",
+              "Bumirejo",
+              "Donorejo",
+              "Glagaharum",
+              "Mulyosari",
+              "Pakel",
+              "Sumbermanggis"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      },
+      {
+        "name": "Sumberpucung",
+        "desa": [
+          {
+            "name": "Jatiguwi",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Jatimulyo (Kebon Klopo)",
+              "Kremitan",
+              "Krempyeng",
+              "Mentaraman",
+              "Singodrono"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Karangkates",
+            "type": "desa",
+            "dusun": [
+              "Karangkates",
+              "Bandung",
+              "Dawung",
+              "Lolaras",
+              "Lumbu Peteng",
+              "Sumberayu"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Ngebruk",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Kebonsari",
+              "Mbodo",
+              "Mentaraman",
+              "Pandean",
+              "Pasar Gulo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sambigede",
+            "type": "desa",
+            "dusun": [
+              "Briyut",
+              "Contong",
+              "Cupitan",
+              "Klasemen",
+              "Koncar",
+              "Kuncoro",
+              "Norayak",
+              "Omplong"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Senggreng",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Arses",
+              "Dawuhan",
+              "Kecopokan",
+              "Kobotan",
+              "Ngrancah"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sumberpucung",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Pakel",
+              "Rekesan",
+              "Suko"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Ternyang",
+            "type": "desa",
+            "dusun": [
+              "Ternyang",
+              "Kasuran",
+              "Nduren",
+              "Semaksewu",
+              "Turus"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      },
+      {
+        "name": "Tajinan",
+        "desa": [
+          {
+            "name": "Gunungronggo",
+            "type": "desa",
+            "dusun": [
+              "Argomulyo 01",
+              "Argomulyo 02",
+              "Argomulyo 03",
+              "Argomulyo 04 (Lor Kali)"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Gunungsari",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Baran"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Jambearjo",
+            "type": "desa",
+            "dusun": [
+              "Bendo",
+              "Meduran",
+              "Karangjambe",
+              "Karangrejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Jatisari",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Mulyojati"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Ngawonggo",
+            "type": "desa",
+            "dusun": [
+              "Irodipo",
+              "Mertoyoso",
+              "Nanasan",
+              "Sidomakmur"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Pandanmulyo",
+            "type": "desa",
+            "dusun": [
+              "Dawuhan",
+              "Jambu",
+              "Kaligoro",
+              "Meduran"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Purwosekar",
+            "type": "desa",
+            "dusun": [
+              "Purboyo Ledok",
+              "Purboyo Meduran",
+              "Tubo Imansari",
+              "Tubo Sukosari"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Randugading",
+            "type": "desa",
+            "dusun": [
+              "Baran",
+              "Ngembulsari",
+              "Rambaan",
+              "Srigading"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sumbersuko",
+            "type": "desa",
+            "dusun": [
+              "Sumbersuko",
+              "Baran",
+              "Gebyak",
+              "Legok",
+              "Legong",
+              "Sukodadi",
+              "Sukomulyo",
+              "Sumberwuni"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tajinan",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Karangnongko",
+              "Klagen"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tambakasri",
+            "type": "desa",
+            "dusun": [
+              "Kalimeri",
+              "Tambakrejo",
+              "Tambaksari"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tangkilsari",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Kertowinangun"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      },
+      {
+        "name": "Tirtoyudo",
+        "desa": [
+          {
+            "name": "Ampelgading",
+            "type": "desa",
+            "dusun": [
+              "Arjosari",
+              "Arjoyoso",
+              "Bon B",
+              "Sanggrahan",
+              "Sidodadi (Njajang)",
+              "Sumberboto"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Gadungsari",
+            "type": "desa",
+            "dusun": [
+              "Dongki",
+              "Gunung Jidor",
+              "Jurang Dowo",
+              "Kaligadung",
+              "Kampung Baru",
+              "Mbesaran",
+              "Rempelas",
+              "Tugu"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Jogomulyan",
+            "type": "desa",
+            "dusun": [
+              "Ardirejo",
+              "Sidodadi / Galangdowo",
+              "Sumbermanggis",
+              "Sumberurip",
+              "Tretes"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kepatihan",
+            "type": "desa",
+            "dusun": [
+              "Kepatihan",
+              "Bendosari",
+              "Lebaksari",
+              "Putukrejo",
+              "Sumbergateng",
+              "Sumbersari"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Pujiharjo",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Sipelot"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Purwodadi",
+            "type": "desa",
+            "dusun": [
+              "Purwodadi",
+              "Balearjo",
+              "Lenggoksono"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sukorejo",
+            "type": "desa",
+            "dusun": [
+              "Sukoanyar",
+              "Sukosari",
+              "Sendangrejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sumbertangkil",
+            "type": "desa",
+            "dusun": [
+              "Sumbertangkil",
+              "Bulupayung",
+              "Gampingan",
+              "Tangsi",
+              "Tumpak Ceker",
+              "Tumpak Lengkong"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tamankuncaran",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Sumber Angkrik (Brangkrik)",
+              "Sumber Duren",
+              "Sumber Peteng",
+              "Taman Gilang",
+              "Wonokoyo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tamansatriyan",
+            "type": "desa",
+            "dusun": [
+              "Tamansatriyan",
+              "Blubuk",
+              "Bon C",
+              "Karangmulyo",
+              "Karangsono",
+              "Karangsuko",
+              "Mado",
+              "Parang Parang",
+              "Tulungrejo / Kaliwangkit",
+              "Tunggulsari"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tirtoyudo",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Kalibakar",
+              "Kampung Rojo",
+              "Kebon Pinggir",
+              "Kenongo",
+              "Sidodadi",
+              "Sukodono",
+              "Sukomulyo",
+              "Tangsi"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tlogosari",
+            "type": "desa",
+            "dusun": [
+              "Tlogosari",
+              "Tlogomulyo",
+              "Paldaplang (Pal)",
+              "Sumberremis (Mbermis)"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Wonoagung",
+            "type": "desa",
+            "dusun": [
+              "Wonoagung Timur",
+              "Wonoagung Tengah",
+              "Wonokitri"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      },
+      {
+        "name": "Tumpang",
+        "desa": [
+          {
+            "name": "Benjor",
+            "type": "desa",
+            "dusun": [
+              "Benjor"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Bokor",
+            "type": "desa",
+            "dusun": [
+              "Bokor"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Duwet",
+            "type": "desa",
+            "dusun": [
+              "Genting",
+              "Kedampul",
+              "Petungsewu"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Duwet Krajan",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Swaru",
+              "Tosari"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Jeru",
+            "type": "desa",
+            "dusun": [
+              "Jeru"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kambingan",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Panggungrejo",
+              "Panggungsari"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kidal",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Borokuto",
+              "Dompyong",
+              "Mortes",
+              "Panggung",
+              "Petung"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Malangsuko",
+            "type": "desa",
+            "dusun": [
+              "Malangsuko"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Ngingit",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Alas Gede",
+              "Glendangan / Jeding"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Pandanajeng",
+            "type": "desa",
+            "dusun": [
+              "Bangilan",
+              "Bletok",
+              "Pandaan",
+              "Tamiajeng"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Pulungdowo",
+            "type": "desa",
+            "dusun": [
+              "Baran",
+              "Glagahdowo",
+              "Gumukmas",
+              "Jambu",
+              "Pulungan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Slamet",
+            "type": "desa",
+            "dusun": [
+              "Glanggang",
+              "Karangjambe",
+              "Wiroto",
+              "Wringinanom"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tulusbesar",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Kemulan",
+              "Prapatan Tulusayu",
+              "Sumbersari (Baran Tulusayu)"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tumpang",
+            "type": "desa",
+            "dusun": [
+              "Tumpang 1",
+              "Tumpang 2",
+              "Jago",
+              "Kebonsari",
+              "Ledoksari",
+              "Ronggowuni"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Wringinsongo",
+            "type": "desa",
+            "dusun": [
+              "Nongkosongo",
+              "Sumberingin"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      },
+      {
+        "name": "Turen",
+        "desa": [
+          {
+            "name": "Gedog Kulon",
+            "type": "desa",
+            "dusun": [
+              "Gedog Kulon"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Gedog Wetan",
+            "type": "desa",
+            "dusun": [
+              "Mulyoarjo",
+              "Mulyoasri"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Jeru",
+            "type": "desa",
+            "dusun": [
+              "Jeru Barat (Panjer Kulon)",
+              "Jeru Timur (Panjer Wetan)"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kedok",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Kedok Kidul",
+              "Rekesan",
+              "Sumbergong"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kemulan",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Bon Alas",
+              "Crabaan",
+              "Sumbersuko"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Pagedangan",
+            "type": "desa",
+            "dusun": [
+              "Pagedangan",
+              "Bokor",
+              "Bokor Baraan",
+              "Supit Urang",
+              "Wonokasian"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sanankerto",
+            "type": "desa",
+            "dusun": [
+              "Krajan (Singgahan)",
+              "Kampung Anyar (Andeman)"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sananrejo",
+            "type": "desa",
+            "dusun": [
+              "Krajan (Sanan)",
+              "Betek",
+              "Rekesan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sawahan",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Prembangan",
+              "Trimo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Talangsuko",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Padi"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Talok",
+            "type": "desa",
+            "dusun": [
+              "Jatirenggo",
+              "Madyorenggo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tanggung",
+            "type": "desa",
+            "dusun": [
+              "Tanggung Lor",
+              "Tanggung Kidul"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tawangrejeni",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Baran",
+              "Lowokwaru"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Tumpukrenteng",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Gurdo",
+              "Kali Gayam",
+              "Sumbergong"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Undaan",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Meduran"
+            ],
+            "dusun_unknown": false
+          }
+        ],
+        "kelurahan": [
+          {
+            "name": "Sedayu",
+            "type": "kelurahan",
+            "dusun": [],
+            "dusun_unknown": true
+          },
+          {
+            "name": "Turen",
+            "type": "kelurahan",
+            "dusun": [],
+            "dusun_unknown": true
+          }
+        ]
+      },
+      {
+        "name": "Wagir",
+        "desa": [
+          {
+            "name": "Dalisodo",
+            "type": "desa",
+            "dusun": [
+              "Bedali",
+              "Bedali Ledok",
+              "Jengglong",
+              "Gandul",
+              "Precet",
+              "Sempukerep",
+              "Sengon Utara",
+              "Sengon Selatan",
+              "Wangkal"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Gondowangi",
+            "type": "desa",
+            "dusun": [
+              "Dawuhan",
+              "Gedangan",
+              "Pohbener",
+              "Rekesan",
+              "Wiloso"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Jedong",
+            "type": "desa",
+            "dusun": [
+              "Jedong",
+              "Jaten",
+              "Jurang Wugu",
+              "Krobyokan",
+              "Sawun"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Mendalanwangi",
+            "type": "desa",
+            "dusun": [
+              "Darungan",
+              "Mendalan Kulon",
+              "Mendalan Wetan",
+              "Santren",
+              "Sekarputih",
+              "Sukoanyar",
+              "Tenggulunan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Pandanlandung",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Pandan Selatan",
+              "Santren",
+              "Sigromilir"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Pandanrejo",
+            "type": "desa",
+            "dusun": [
+              "Jemunang",
+              "Ngingrim",
+              "Ngragi",
+              "Pandansari",
+              "Puthukrejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Parangargo",
+            "type": "desa",
+            "dusun": [
+              "Durenan",
+              "Genengan",
+              "Juwetmanting",
+              "Wagir"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Petungsewu",
+            "type": "desa",
+            "dusun": [
+              "Petungsewu",
+              "Codo",
+              "Codo Ledok",
+              "Durenan",
+              "Sengonrejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sidorahayu",
+            "type": "desa",
+            "dusun": [
+              "Ampelsari",
+              "Bunder",
+              "Bunton",
+              "Losari",
+              "Niwen",
+              "Tulusayu"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sitirejo",
+            "type": "desa",
+            "dusun": [
+              "Buwek",
+              "Lemahduwur",
+              "Reco",
+              "Sariasri",
+              "Temu"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sukodadi",
+            "type": "desa",
+            "dusun": [
+              "Ampelantuk",
+              "Genderan",
+              "Jamuran",
+              "Jengglong",
+              "Kebonkuto",
+              "Petungpapak"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sumbersuko",
+            "type": "desa",
+            "dusun": [
+              "Glagah Ombo",
+              "Kenongo",
+              "Ngemplak",
+              "Precet",
+              "Sumberpang Lor",
+              "Sumberpang Kidul"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      },
+      {
+        "name": "Wajak",
+        "desa": [
+          {
+            "name": "Bambang",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Bendo",
+              "Pandanrejo",
+              "Njulung",
+              "Tamparsewu",
+              "Sumberpiji"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Blayu",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Bebekan",
+              "Pijetan",
+              "Sumbersuko"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Bringin",
+            "type": "desa",
+            "dusun": [
+              "Bringin",
+              "Boros",
+              "Garotan",
+              "Tamparsewu",
+              "Tambakrejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Codo",
+            "type": "desa",
+            "dusun": [
+              "Codo",
+              "Sumberwuni"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Dadapan",
+            "type": "desa",
+            "dusun": [
+              "Dadapan",
+              "Jangkung",
+              "Pagergunung",
+              "Rampal"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kidangbang",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Kidangberik",
+              "Meduran",
+              "Pojok",
+              "Ngemplak"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Ngembal",
+            "type": "desa",
+            "dusun": [
+              "Ngembal Krajan",
+              "Ngembal Santren",
+              "Ngembal Kebonegoro"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Patokpicis",
+            "type": "desa",
+            "dusun": [
+              "Patokpicis",
+              "Bangsri",
+              "Keramat",
+              "Klakah",
+              "Sumbersari",
+              "Sumbersuko"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sukoanyar",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Baran",
+              "Jaten",
+              "Kajaran"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sukolilo",
+            "type": "desa",
+            "dusun": [
+              "Napel",
+              "Patuk Baran",
+              "Patuk Krajan",
+              "Patuk Rekesan",
+              "Pohkecik"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sumberputih",
+            "type": "desa",
+            "dusun": [
+              "Arjosari",
+              "Bopong",
+              "Josari",
+              "Magersari",
+              "Sarirejo",
+              "Sumbernongko"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Wajak",
+            "type": "desa",
+            "dusun": [
+              "Krajan",
+              "Baran",
+              "Blimbingan",
+              "Gadungan (Kemuning, Wangkit)",
+              "Gentengan",
+              "Jaruman",
+              "Kampung Tengah",
+              "Kauman",
+              "Pakem",
+              "Santren",
+              "Ngembal II"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Wonoayu",
+            "type": "desa",
+            "dusun": [
+              "Wonoayu",
+              "Baran Wonoayu"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      },
+      {
+        "name": "Wonosari",
+        "desa": [
+          {
+            "name": "Bangelan",
+            "type": "desa",
+            "dusun": [
+              "Bangelan",
+              "Arjomulyo",
+              "Kampung Baru",
+              "Sidomulyo",
+              "Tumpangsari"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kebobang",
+            "type": "desa",
+            "dusun": [
+              "Kebobang",
+              "Bumirejo",
+              "Lopawon",
+              "Ngebyongan",
+              "Ngliwung",
+              "Tumpangrejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Kluwut",
+            "type": "desa",
+            "dusun": [
+              "Kluwut",
+              "Gandrung",
+              "Mulyosari (Centong)",
+              "Ngrejo",
+              "Rekesan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Plandi",
+            "type": "desa",
+            "dusun": [
+              "Plandi",
+              "Pandan Ploso (Kacangan)",
+              "Selobekiti",
+              "Tambakrejo"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Plaosan",
+            "type": "desa",
+            "dusun": [
+              "Plaosan",
+              "Lobangan",
+              "Patuksari",
+              "Sumberkajar",
+              "Sumberkerto",
+              "Sundan"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sumberdem",
+            "type": "desa",
+            "dusun": [
+              "Ambya'an",
+              "Duren Gede",
+              "Gerdu Laut",
+              "Ngemplak",
+              "Rekesan",
+              "Putukrejo",
+              "Sumbergelang",
+              "Sumberingin"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Sumbertempur",
+            "type": "desa",
+            "dusun": [
+              "Sumbertempur Kidul (Ndarungan)",
+              "Sumbertempur Lor",
+              "Jengglong",
+              "Kalisat",
+              "Malangsari",
+              "Tempursari Wetan",
+              "Tempursari Kulon"
+            ],
+            "dusun_unknown": false
+          },
+          {
+            "name": "Wonosari",
+            "type": "desa",
+            "dusun": [
+              "Wonosari",
+              "Pijiombo",
+              "Kampung Baru",
+              "Sobrah",
+              "Sumbersari"
+            ],
+            "dusun_unknown": false
+          }
+        ]
+      }
+    ]
+  },
+  "kota_batu": {
+    "kecamatan": [
+      {
+        "name": "Batu",
+        "kelurahan": [
+          "Ngaglik",
+          "Sisir",
+          "Songgokerto",
+          "Temas"
+        ],
+        "desa": [
+          "Oro-oro Ombo",
+          "Pesanggrahan",
+          "Sidomulyo",
+          "Sumberejo"
+        ],
+        "kelurahan_urban": [
+          "Ngaglik",
+          "Sisir",
+          "Songgokerto",
+          "Temas"
+        ]
+      },
+      {
+        "name": "Bumiaji",
+        "kelurahan": [],
+        "desa": [
+          "Bulukerto",
+          "Bumiaji",
+          "Giripurno",
+          "Gunungsari",
+          "Pandanrejo",
+          "Punten",
+          "Sumber Brantas",
+          "Sumbergondo",
+          "Tulungrejo"
+        ],
+        "kelurahan_urban": []
+      },
+      {
+        "name": "Junrejo",
+        "kelurahan": [
+          "Dadaprejo"
+        ],
+        "desa": [
+          "Beji",
+          "Junrejo",
+          "Mojorejo",
+          "Pendem",
+          "Tlekung",
+          "Torongrejo"
+        ],
+        "kelurahan_urban": [
+          "Dadaprejo"
+        ]
+      }
+    ]
+  },
+  "landmarks": [
+    {
+      "name": "Perumahan Ijen",
+      "area": "Klojen, Kota Malang",
+      "type": "perumahan"
+    },
+    {
+      "name": "Perumahan Sawojajar",
+      "area": "Kedungkandang (Sawojajar), Kota Malang",
+      "type": "perumahan"
+    },
+    {
+      "name": "Perumahan Sawojajar 2",
+      "area": "Pakis (Sekarpuro), Kabupaten Malang",
+      "type": "perumahan"
+    },
+    {
+      "name": "Perumahan Tlogomas",
+      "area": "Lowokwaru (Tlogomas), Kota Malang",
+      "type": "perumahan"
+    },
+    {
+      "name": "Griya Shanta",
+      "area": "Lowokwaru (Sumbersari), Kota Malang",
+      "type": "perumahan"
+    },
+    {
+      "name": "Araya",
+      "area": "Pakis, Kabupaten Malang",
+      "type": "perumahan"
+    },
+    {
+      "name": "Perumnas Pakisjajar",
+      "area": "Pakis (Pakisjajar), Kabupaten Malang",
+      "type": "perumahan"
+    },
+    {
+      "name": "Puncak Tidar",
+      "area": "Dau (Karangwidoro), Kabupaten Malang",
+      "type": "perumahan"
+    },
+    {
+      "name": "Kawasan Dieng",
+      "area": "Dau, Kabupaten Malang",
+      "type": "perumahan"
+    },
+    {
+      "name": "Griya Permata Alam (Perum GPA)",
+      "area": "Karangploso (Ngijo), Kabupaten Malang",
+      "type": "perumahan"
+    },
+    {
+      "name": "Sengkaling",
+      "area": "Dau (Mulyoagung), Kabupaten Malang",
+      "type": "perumahan"
+    },
+    {
+      "name": "Universitas Brawijaya (UB)",
+      "area": "Lowokwaru (Ketawanggede), Kota Malang",
+      "type": "kampus"
+    },
+    {
+      "name": "Universitas Negeri Malang (UM)",
+      "area": "Lowokwaru (Sumbersari), Kota Malang",
+      "type": "kampus"
+    },
+    {
+      "name": "UIN Maulana Malik Ibrahim Malang",
+      "area": "Lowokwaru, Kota Malang",
+      "type": "kampus"
+    },
+    {
+      "name": "Universitas Muhammadiyah Malang (UMM)",
+      "area": "Lowokwaru (Tlogomas), Kota Malang",
+      "type": "kampus"
+    },
+    {
+      "name": "Politeknik Negeri Malang (Polinema)",
+      "area": "Lowokwaru (Sumbersari), Kota Malang",
+      "type": "kampus"
+    },
+    {
+      "name": "Universitas Ma Chung",
+      "area": "Dau, Kabupaten Malang",
+      "type": "kampus"
+    },
+    {
+      "name": "Universitas Brawijaya Kampus Dieng",
+      "area": "Dau, Kabupaten Malang",
+      "type": "kampus"
+    },
+    {
+      "name": "BINUS Malang",
+      "area": "Pakis, Kabupaten Malang",
+      "type": "kampus"
+    },
+    {
+      "name": "Universitas Islam Raden Rahmat (UNIRA)",
+      "area": "Kepanjen, Kabupaten Malang",
+      "type": "kampus"
+    },
+    {
+      "name": "Universitas Al-Qolam Malang",
+      "area": "Gondanglegi, Kabupaten Malang",
+      "type": "kampus"
+    },
+    {
+      "name": "Poltekkes Malang Kampus 2",
+      "area": "Lawang, Kabupaten Malang",
+      "type": "kampus"
+    },
+    {
+      "name": "Pasar Besar Malang",
+      "area": "Klojen, Kota Malang",
+      "type": "pasar"
+    },
+    {
+      "name": "Pasar Oro-Oro Dowo",
+      "area": "Klojen (Oro-Oro Dowo), Kota Malang",
+      "type": "pasar"
+    },
+    {
+      "name": "Pasar Blimbing",
+      "area": "Blimbing, Kota Malang",
+      "type": "pasar"
+    },
+    {
+      "name": "Pasar Singosari",
+      "area": "Singosari, Kabupaten Malang",
+      "type": "pasar"
+    },
+    {
+      "name": "Pasar Lawang",
+      "area": "Lawang, Kabupaten Malang",
+      "type": "pasar"
+    },
+    {
+      "name": "Pasar Pakis",
+      "area": "Pakis, Kabupaten Malang",
+      "type": "pasar"
+    },
+    {
+      "name": "Pasar Tumpang",
+      "area": "Tumpang, Kabupaten Malang",
+      "type": "pasar"
+    },
+    {
+      "name": "Pasar Kepanjen",
+      "area": "Kepanjen, Kabupaten Malang",
+      "type": "pasar"
+    },
+    {
+      "name": "Pasar Turen",
+      "area": "Turen, Kabupaten Malang",
+      "type": "pasar"
+    },
+    {
+      "name": "Pasar Gondanglegi",
+      "area": "Gondanglegi, Kabupaten Malang",
+      "type": "pasar"
+    },
+    {
+      "name": "Pasar Bululawang",
+      "area": "Bululawang, Kabupaten Malang",
+      "type": "pasar"
+    },
+    {
+      "name": "Pasar Landungsari",
+      "area": "Dau (Landungsari), Kabupaten Malang",
+      "type": "pasar"
+    },
+    {
+      "name": "Pasar Karangploso",
+      "area": "Karangploso, Kabupaten Malang",
+      "type": "pasar"
+    },
+    {
+      "name": "Pasar Wagir",
+      "area": "Wagir, Kabupaten Malang",
+      "type": "pasar"
+    },
+    {
+      "name": "Pasar Tajinan",
+      "area": "Tajinan, Kabupaten Malang",
+      "type": "pasar"
+    },
+    {
+      "name": "Pasar Dampit",
+      "area": "Dampit, Kabupaten Malang",
+      "type": "pasar"
+    },
+    {
+      "name": "Pasar Batu",
+      "area": "Batu, Kota Batu",
+      "type": "pasar"
+    },
+    {
+      "name": "Pasar Krebet",
+      "area": "Bululawang (Krebet), Kabupaten Malang",
+      "type": "pasar"
+    },
+    {
+      "name": "Pasar Waringin Baru",
+      "area": "Turen (Gedog Wetan), Kabupaten Malang",
+      "type": "pasar"
+    },
+    {
+      "name": "Terminal Arjosari",
+      "area": "Blimbing (Arjosari), Kota Malang",
+      "type": "terminal"
+    },
+    {
+      "name": "Stasiun Malang (Malang Kota Baru)",
+      "area": "Klojen, Kota Malang",
+      "type": "stasiun"
+    },
+    {
+      "name": "Stasiun Malang Kotalama",
+      "area": "Kedungkandang (Kotalama), Kota Malang",
+      "type": "stasiun"
+    },
+    {
+      "name": "Stasiun Singosari",
+      "area": "Singosari, Kabupaten Malang",
+      "type": "stasiun"
+    },
+    {
+      "name": "Stasiun Lawang",
+      "area": "Lawang, Kabupaten Malang",
+      "type": "stasiun"
+    },
+    {
+      "name": "Stasiun Kepanjen",
+      "area": "Kepanjen, Kabupaten Malang",
+      "type": "stasiun"
+    },
+    {
+      "name": "Stasiun Sumberpucung",
+      "area": "Sumberpucung, Kabupaten Malang",
+      "type": "stasiun"
+    },
+    {
+      "name": "Stasiun Ngebruk",
+      "area": "Sumberpucung (Ngebruk), Kabupaten Malang",
+      "type": "stasiun"
+    },
+    {
+      "name": "Terminal Singosari",
+      "area": "Singosari, Kabupaten Malang",
+      "type": "terminal"
+    },
+    {
+      "name": "Terminal Tumpang",
+      "area": "Tumpang, Kabupaten Malang",
+      "type": "terminal"
+    },
+    {
+      "name": "Terminal Karangploso",
+      "area": "Karangploso, Kabupaten Malang",
+      "type": "terminal"
+    },
+    {
+      "name": "Terminal Talangagung",
+      "area": "Kepanjen (Talangagung), Kabupaten Malang",
+      "type": "terminal"
+    },
+    {
+      "name": "Bandara Abdulrachman Saleh",
+      "area": "Pakis, Kabupaten Malang",
+      "type": "bandara"
+    },
+    {
+      "name": "Gerbang Tol Singosari",
+      "area": "Singosari, Kabupaten Malang",
+      "type": "tol"
+    },
+    {
+      "name": "Gerbang Tol Lawang",
+      "area": "Lawang, Kabupaten Malang",
+      "type": "tol"
+    },
+    {
+      "name": "Gerbang Tol Pakis",
+      "area": "Pakis, Kabupaten Malang",
+      "type": "tol"
+    },
+    {
+      "name": "Simpang Karanglo",
+      "area": "Singosari, Kabupaten Malang",
+      "type": "jalan"
+    },
+    {
+      "name": "RSUD Dr Saiful Anwar (RSSA)",
+      "area": "Klojen, Kota Malang",
+      "type": "rumah_sakit"
+    },
+    {
+      "name": "RSUD Kanjuruhan",
+      "area": "Kepanjen, Kabupaten Malang",
+      "type": "rumah_sakit"
+    },
+    {
+      "name": "RSJ Dr Radjiman Wediodiningrat Lawang",
+      "area": "Lawang, Kabupaten Malang",
+      "type": "rumah_sakit"
+    },
+    {
+      "name": "RSUD Lawang",
+      "area": "Lawang, Kabupaten Malang",
+      "type": "rumah_sakit"
+    },
+    {
+      "name": "RS Pindad Turen",
+      "area": "Turen, Kabupaten Malang",
+      "type": "rumah_sakit"
+    },
+    {
+      "name": "RS Bala Keselamatan (RSBK) Bokor",
+      "area": "Turen (Bokor), Kabupaten Malang",
+      "type": "rumah_sakit"
+    },
+    {
+      "name": "RS Prima Husada",
+      "area": "Singosari, Kabupaten Malang",
+      "type": "rumah_sakit"
+    },
+    {
+      "name": "RS Marsudi Waluyo",
+      "area": "Singosari, Kabupaten Malang",
+      "type": "rumah_sakit"
+    },
+    {
+      "name": "RS Wava Husada",
+      "area": "Kepanjen, Kabupaten Malang",
+      "type": "rumah_sakit"
+    },
+    {
+      "name": "RSU Hermina Kepanjen",
+      "area": "Kepanjen, Kabupaten Malang",
+      "type": "rumah_sakit"
+    },
+    {
+      "name": "RS Islam Gondanglegi",
+      "area": "Gondanglegi, Kabupaten Malang",
+      "type": "rumah_sakit"
+    },
+    {
+      "name": "RS TNI AU Lanud Abdulrachman Saleh",
+      "area": "Pakis, Kabupaten Malang",
+      "type": "rumah_sakit"
+    },
+    {
+      "name": "RS Salsabila Husada",
+      "area": "Kromengan (Jatikerto), Kabupaten Malang",
+      "type": "rumah_sakit"
+    },
+    {
+      "name": "RSU Islam Madinah",
+      "area": "Kasembon, Kabupaten Malang",
+      "type": "rumah_sakit"
+    },
+    {
+      "name": "Jl Soekarno-Hatta (Suhat)",
+      "area": "Lowokwaru, Kota Malang",
+      "type": "jalan"
+    },
+    {
+      "name": "Jl Veteran",
+      "area": "Lowokwaru, Kota Malang",
+      "type": "jalan"
+    },
+    {
+      "name": "Jl Gajayana",
+      "area": "Lowokwaru, Kota Malang",
+      "type": "jalan"
+    },
+    {
+      "name": "Jl MT Haryono (Dinoyo)",
+      "area": "Lowokwaru, Kota Malang",
+      "type": "jalan"
+    },
+    {
+      "name": "Jl Ijen",
+      "area": "Klojen, Kota Malang",
+      "type": "jalan"
+    },
+    {
+      "name": "Jl Basuki Rahmat",
+      "area": "Klojen, Kota Malang",
+      "type": "jalan"
+    },
+    {
+      "name": "Jl Raya Surabaya-Malang (nasional)",
+      "area": "Lawang - Singosari - Kota Malang",
+      "type": "jalan"
+    },
+    {
+      "name": "Jl Raya Pakis - Tumpang",
+      "area": "Pakis - Tumpang, Kabupaten Malang",
+      "type": "jalan"
+    },
+    {
+      "name": "Jl Raya Karanglo - Karangploso - Batu",
+      "area": "Singosari - Karangploso - Kota Batu",
+      "type": "jalan"
+    },
+    {
+      "name": "Jl Raya Dau - Batu",
+      "area": "Dau - Kota Batu",
+      "type": "jalan"
+    },
+    {
+      "name": "Jl Raya Kepanjen - Turen (nasional Blitar-Lumajang)",
+      "area": "Kepanjen - Gondanglegi - Turen",
+      "type": "jalan"
+    },
+    {
+      "name": "Taman Rekreasi Sengkaling",
+      "area": "Dau (Mulyoagung), Kabupaten Malang",
+      "type": "wisata"
+    },
+    {
+      "name": "Taman Wisata Wendit",
+      "area": "Pakis (Mangliawan), Kabupaten Malang",
+      "type": "wisata"
+    },
+    {
+      "name": "Candi Singosari",
+      "area": "Singosari (Candirenggo), Kabupaten Malang",
+      "type": "wisata"
+    },
+    {
+      "name": "Candi Jago",
+      "area": "Tumpang, Kabupaten Malang",
+      "type": "wisata"
+    },
+    {
+      "name": "Candi Kidal",
+      "area": "Tumpang (Kidal), Kabupaten Malang",
+      "type": "wisata"
+    },
+    {
+      "name": "Masjid Tiban (Ponpes Biba'afadlrah)",
+      "area": "Turen (Sananrejo), Kabupaten Malang",
+      "type": "wisata"
+    },
+    {
+      "name": "Stadion Kanjuruhan",
+      "area": "Kepanjen, Kabupaten Malang",
+      "type": "stadion"
+    },
+    {
+      "name": "Kebun Teh Wonosari",
+      "area": "Singosari - Lawang, Kabupaten Malang",
+      "type": "wisata"
+    },
+    {
+      "name": "Pesarean Gunung Kawi",
+      "area": "Wonosari, Kabupaten Malang",
+      "type": "wisata"
+    },
+    {
+      "name": "Pantai Balekambang",
+      "area": "Bantur, Kabupaten Malang",
+      "type": "wisata"
+    },
+    {
+      "name": "Pantai Ngliyep",
+      "area": "Donomulyo (Kedungsalam), Kabupaten Malang",
+      "type": "wisata"
+    },
+    {
+      "name": "Bendungan Karangkates (Sutami)",
+      "area": "Sumberpucung (Karangkates), Kabupaten Malang",
+      "type": "wisata"
+    },
+    {
+      "name": "Bendungan Sengguruh",
+      "area": "Kepanjen (Sengguruh), Kabupaten Malang",
+      "type": "wisata"
+    },
+    {
+      "name": "Alun-Alun Kota Malang",
+      "area": "Klojen, Kota Malang",
+      "type": "wisata"
+    },
+    {
+      "name": "Jatim Park / Museum Angkut",
+      "area": "Batu, Kota Batu",
+      "type": "wisata"
+    }
+  ],
+  "service_area": [
+    {
+      "kecamatan": "Dau",
+      "approx_km_from_kota_malang": 8,
+      "notes": "Diapit Kota Malang dan Kota Batu; Sengkaling, Landungsari, Mulyoagung padat, banyak perumahan/kos."
+    },
+    {
+      "kecamatan": "Pakis",
+      "approx_km_from_kota_malang": 7,
+      "notes": "Satelit timur Kota Malang; Araya, Sawojajar 2, Bandara Abdulrachman Saleh, Gerbang Tol Pakis."
+    },
+    {
+      "kecamatan": "Karangploso",
+      "approx_km_from_kota_malang": 10,
+      "notes": "Utara Kota Malang, jalur alternatif Surabaya-Batu via Karanglo; Pasar Karangploso."
+    },
+    {
+      "kecamatan": "Singosari",
+      "approx_km_from_kota_malang": 12,
+      "notes": "Utara, jalan nasional Surabaya-Malang, Gerbang Tol Singosari, Stasiun Singosari, Candi Singosari."
+    },
+    {
+      "kecamatan": "Tumpang",
+      "approx_km_from_kota_malang": 12,
+      "notes": "Timur, jalur ke Bromo via Poncokusumo; Pasar Tumpang, Candi Jago/Kidal."
+    },
+    {
+      "kecamatan": "Bululawang",
+      "approx_km_from_kota_malang": 15,
+      "notes": "Selatan, jalur Malang-Gondanglegi-Turen; Pasar Bululawang, PG Krebet Baru."
+    },
+    {
+      "kecamatan": "Lawang",
+      "approx_km_from_kota_malang": 18,
+      "notes": "Utara, gerbang Malang dari Surabaya; Stasiun Lawang, RSJ Lawang, Gerbang Tol Lawang."
+    },
+    {
+      "kecamatan": "Kepanjen",
+      "approx_km_from_kota_malang": 20,
+      "notes": "Ibu kota Kabupaten Malang; Stadion Kanjuruhan, Stasiun Kepanjen, RSUD Kanjuruhan."
+    },
+    {
+      "kecamatan": "Gondanglegi",
+      "approx_km_from_kota_malang": 20,
+      "notes": "Selatan, jalan nasional Blitar-Lumajang; Pasar Gondanglegi, Sumber Sira."
+    },
+    {
+      "kecamatan": "Turen",
+      "approx_km_from_kota_malang": 25,
+      "notes": "Tenggara; Pasar Turen, PT Pindad, Masjid Tiban, Boonpring Andeman."
+    }
+  ],
+  "notes": "Sumber utama: id.wikipedia.org 'Daftar kecamatan dan kelurahan' Kota Malang, Kabupaten Malang, dan Kota Batu (berdasarkan Permendagri 137/2017 dan 72/2019), plus halaman kecamatan id.wikipedia.org yang memuat tabel 'Daftar desa dan dusun' dengan rujukan BPS Kabupaten Malang Dalam Angka 2015. Kabupaten Malang: 33 kecamatan, 378 desa + 12 kelurahan = 390 desa/kelurahan. Perhatian: tabel TOTAL pada halaman Wikipedia Kabupaten Malang tertulis 24 kelurahan / 442 desa — angka itu salah; penjumlahan per kecamatan (378 desa + 12 kelurahan = 390) sesuai dengan intro halaman dan BPS. Dusun: terverifikasi untuk 383 dari 390 desa/kelurahan. 7 kelurahan bertanda dusun_unknown=true karena sumber Wikipedia sendiri menyatakan 'Belum ada data' untuk dusun/lingkungannya: Candirenggo, Losari, Pagentan (Singosari), Kalirejo dan Lawang (Lawang), Sedayu dan Turen (Turen). Kelurahan Kepanjen dan Dampit justru mencantumkan dusun/lingkungan sehingga terisi. Dusun Desa Ngembal (Wajak) diambil dari halaman desa Ngembal,_Wajak,_Malang. Ejaan mengikuti sumber Wikipedia; Perda Kabupaten Malang No. 2 Tahun 2026 menormalisasi ejaan 7 nama desa (mis. Gedog Kulon/Gedog Wetan, Langlang untuk Lang-Lang, Ngebruk, Bunutwetan, Pringgodani, Sumbermanjing Kulon) — bot sebaiknya mengenali kedua ejaan. Jarak di service_area adalah perkiraan kasar dari pusat Kota Malang, bukan hasil ukur. Kota Batu tidak dicantumkan dusunnya (di luar cakupan riset dusun). Dusun mengikuti ejaan sumber tahun 2015 (BPS); pemekaran/rename dusun setelah itu mungkin belum tercermin. Koreksi 2026-12-01 (verifikasi ulang vs Wikipedia id/en + PP 12/1993): (1) Kota Batu: 'kelurahan' sebelumnya menduplikasi semua nama desa (Batu 8, Bumiaji 9, Junrejo 7) sehingga total terhitung 43; diperbaiki menjadi 5 kelurahan + 19 desa = 24 (Batu: Ngaglik, Sisir, Songgokerto, Temas; Bumiaji: tanpa kelurahan; Junrejo: Dadaprejo). (2) Kabupaten Malang: 12 kelurahan yang sebelumnya tersimpan di array 'desa' (hanya ditandai type=kelurahan) dipindah ke array 'kelurahan' per kecamatan — Dampit 1, Kepanjen 4, Lawang 2, Singosari 3, Turen 2 — sehingga kini 378 desa + 12 kelurahan = 390; nama, jumlah, dan dusun tidak berubah. (3) Spot-check 2026-12-01: nama & jumlah desa Tumpang (15), Dau (10), Singosari (14+3), Lawang (10+2), Kepanjen (14+4) cocok dengan sumber; Kota Malang 57 kelurahan (11+12+11+12+11) cocok. Dusun tetap mengikuti sumber lama (BPS 2015 via Wikipedia) dan tidak diutak-atik; 7 kelurahan tetap dusun_unknown=true."
+}

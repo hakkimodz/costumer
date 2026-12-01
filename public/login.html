@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — Panel Jasa Sumur Bor</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh; color: #f5f5f5; background: #0d0d0d;
+    background-image: linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.82)), url("/naruto-bg.jpg");
+    background-size: cover; background-position: center; background-attachment: fixed;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .card {
+    width: 100%; max-width: 380px; background: rgba(18,18,18,.92);
+    border: 1px solid #ff6b1a; border-radius: 16px; padding: 28px 24px;
+    box-shadow: 0 10px 40px rgba(0,0,0,.6), 0 0 0 1px rgba(255,107,26,.25);
+    animation: pop .25s ease;
+  }
+  @keyframes pop { from { transform: scale(.97); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .logo { text-align: center; margin-bottom: 6px; font-size: 34px; }
+  h1 { text-align: center; color: #ff6b1a; font-size: 24px; letter-spacing: .5px; }
+  .sub { text-align: center; color: #aaa; font-size: 14px; margin: 6px 0 22px; }
+  label { display: block; font-size: 14px; color: #ddd; margin-bottom: 6px; }
+  input[type="password"] {
+    width: 100%; padding: 12px 14px; font-size: 16px; border-radius: 10px;
+    border: 1px solid #444; background: #1c1c1c; color: #fff; outline: none;
+  }
+  input[type="password"]:focus { border-color: #ff6b1a; box-shadow: 0 0 0 2px rgba(255,107,26,.35); }
+  button {
+    width: 100%; margin-top: 16px; padding: 13px; font-size: 16px; font-weight: 700;
+    color: #fff; background: #ff6b1a; border: none; border-radius: 10px; cursor: pointer;
+    transition: transform .08s ease, filter .15s ease;
+  }
+  button:hover { filter: brightness(1.1); }
+  button:active { transform: scale(.97); }
+  button:disabled { opacity: .6; cursor: wait; }
+  #err {
+    display: none; margin-top: 14px; padding: 10px 12px; border-radius: 8px;
+    background: rgba(220,38,38,.15); border: 1px solid rgba(220,38,38,.5);
+    color: #fca5a5; font-size: 14px; text-align: center;
+  }
+  .credit { margin-top: 18px; text-align: center; font-size: 12px; color: #888; }
+  .credit b { color: #ff6b1a; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">🍥</div>
+    <h1>Jasa Sumur Bor</h1>
+    <p class="sub">Panel Bot WhatsApp &mdash; silakan login</p>
+    <form id="loginForm" autocomplete="off">
+      <label for="password">Password Panel</label>
+      <input id="password" name="password" type="password" placeholder="Masukkan password panel" autofocus required>
+      <button id="btnLogin" type="submit">Masuk</button>
+      <div id="err" role="alert"></div>
+    </form>
+    <p class="credit">Dibuat oleh <b>HAKKIMODZ</b></p>
+  </div>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var next = params.get('next') || '';
+  /* Fragment (#ai, #chat, ...) tidak pernah sampai ke server: saat login
+     langsung ke /#ai, server hanya melihat '/' dan 302 ke
+     /login.html?next=%2F — tapi browser mempertahankan #ai melewati
+     redirect, jadi URL jadi /login.html?next=%2F#ai. Bila next kosong atau
+     hanya '/', pakai hash sebagai tujuan supaya login mendarat di halaman
+     yang dituju, bukan selalu di Dashboard. */
+  if ((!next || next === '/') && location.hash) next = '/' + location.hash;
+  if (!next) next = '/';
+  // Hanya izinkan redirect internal, cegah open-redirect. Validasi ini
+  // berlaku juga untuk nilai yang berasal dari hash, dan menolak tujuan
+  // yang mengarah kembali ke halaman login itu sendiri.
+  if (!next.startsWith('/') || next.startsWith('//') || next.indexOf('://') !== -1 || next.split(/[?#]/)[0] === '/login.html') next = '/';
+  var form = document.getElementById('loginForm');
+  var pw = document.getElementById('password');
+  var btn = document.getElementById('btnLogin');
+  var err = document.getElementById('err');
+  function showErr(msg) { err.textContent = msg; err.style.display = 'block'; }
+  // Sudah login? Langsung ke halaman tujuan.
+  fetch('/api/auth/status').then(function (r) { return r.json(); }).then(function (d) {
+    if (d && d.authenticated) location.replace(next);
+  }).catch(function () {});
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    err.style.display = 'none';
+    btn.disabled = true; btn.textContent = 'Memeriksa…';
+    fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: pw.value })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) { return { status: r.status, body: d }; });
+    }).then(function (res) {
+      if (res.status === 200 && res.body.ok) { location.replace(next); return; }
+      showErr((res.body && res.body.error) || 'Login gagal. Periksa password Anda.');
+      pw.value = ''; pw.focus();
+    }).catch(function () {
+      showErr('Tidak dapat terhubung ke server. Coba lagi.');
+    }).finally(function () {
+      btn.disabled = false; btn.textContent = 'Masuk';
+    });
+  });
+})();
+</script>
+</body>
+</html>
